@@ -64,7 +64,7 @@ const en: Dictionary = {
     callUs: "Call us",
     writeUs: "Email us",
     whatsapp: "Message on WhatsApp",
-    available: "Available 24/7",
+    available: "24/7 event service",
     backToTop: "Back to top",
     home: "Home",
   },
@@ -343,7 +343,7 @@ const en: Dictionary = {
     stepsTitle: "How it works",
     steps: [
       "We review your event using the details in the form.",
-      "If needed, we call you to clarify the details.",
+      "We call you to clarify the details.",
       "We send you a tailored menu and service proposal.",
     ],
     directTitle: "In a hurry?",

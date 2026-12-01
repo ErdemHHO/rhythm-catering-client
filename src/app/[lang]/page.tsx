@@ -45,7 +45,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         primary={{ label: dict.common.getQuote, href: href(lang, "quote") }}
         secondary={{ label: dict.common.ourServices, href: servicesHref }}
         scrollLabel={home.scroll}
-        available={dict.common.available}
       />
 
       <Marquee items={home.marquee} />

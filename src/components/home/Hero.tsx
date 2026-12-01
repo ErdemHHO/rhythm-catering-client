@@ -4,7 +4,6 @@ import { m, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
 import { photos } from "@/content/photos";
-import { site } from "@/content/site";
 import { ease } from "../motion/Reveal";
 import { ButtonLink } from "../ui/Button";
 
@@ -15,11 +14,10 @@ type Props = {
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
   scrollLabel: string;
-  available: string;
 };
 
 /** Full-bleed hero with a slow settle-in zoom and scroll parallax. */
-export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel, available }: Props) {
+export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel }: Props) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
@@ -106,22 +104,12 @@ export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel, av
       </m.div>
 
       <m.div
-        className="container-x flex items-center justify-between border-t border-ivory/15 py-5 text-xs tracking-[0.16em] text-ivory/70 uppercase"
+        className="container-x hidden items-center justify-end border-t border-ivory/15 py-5 text-xs tracking-[0.16em] text-ivory/70 uppercase sm:flex"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.2 }}
       >
-        <span className="flex items-center gap-3">
-          <span className="relative inline-flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blush opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-blush" />
-          </span>
-          {available} ·{" "}
-          <a href={`tel:${site.phoneE164}`} className="hover:text-ivory">
-            {site.phoneDisplay}
-          </a>
-        </span>
-        <a href="#intro" className="hidden items-center gap-3 hover:text-ivory sm:flex">
+        <a href="#intro" className="flex items-center gap-3 hover:text-ivory">
           {scrollLabel}
           <span className="relative block h-8 w-px overflow-hidden bg-ivory/25">
             <m.span

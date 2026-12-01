@@ -71,7 +71,7 @@ const tr = {
     callUs: "Bizi arayın",
     writeUs: "Bize yazın",
     whatsapp: "WhatsApp ile yazın",
-    available: "7/24 ulaşılabilir",
+    available: "7/24 etkinlik hizmeti",
     backToTop: "Sayfanın başına dön",
     home: "Ana Sayfa",
   },
@@ -356,7 +356,7 @@ const tr = {
     stepsTitle: "Süreç nasıl ilerler?",
     steps: [
       "Formdaki bilgilerle etkinliğinizi değerlendiririz.",
-      "Gerekirse sizi arayarak detayları netleştiririz.",
+      "Sizi arayarak detayları netleştiririz.",
       "Size özel menü ve hizmet teklifimizi iletiriz.",
     ],
     directTitle: "Acil mi?",
