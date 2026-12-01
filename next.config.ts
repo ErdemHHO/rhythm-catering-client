@@ -1,17 +1,33 @@
 import type { NextConfig } from "next";
 
+import { defaultLocale, defaultLocaleSlugs, pageKeys } from "./src/lib/i18n";
+
 /**
- * Turkish pages are served on Turkish slugs (e.g. /tr/hakkimizda) while the
- * file-system routes use neutral English segments. Rewrites map the public
- * Turkish URL to the internal route; redirects keep a single canonical URL.
+ * Routing:
+ * - File-system routes live under `/[lang]/<page>` with English segments.
+ * - Turkish (default locale) is public without a prefix and with Turkish
+ *   slugs: `/`, `/hakkimizda`, `/menuler` … rewritten to `/tr/...` internally.
+ * - English keeps its prefix: `/en`, `/en/about` …
+ * - Any old `/tr/...` URL permanently redirects to its prefix-free version.
  */
-const trSlugs: Record<string, string> = {
-  about: "hakkimizda",
-  services: "hizmetler",
-  gallery: "galeri",
-  quote: "teklif-al",
-  contact: "iletisim",
-};
+const internalPages = pageKeys.filter((page) => page !== "home");
+
+const prefixFreeRewrites = [
+  { source: "/", destination: `/${defaultLocale}` },
+  ...internalPages.map((page) => ({
+    source: `/${defaultLocaleSlugs[page]}`,
+    destination: `/${defaultLocale}/${page}`,
+  })),
+];
+
+const legacyPrefixRedirects = [
+  { source: `/${defaultLocale}`, destination: "/", permanent: true },
+  ...internalPages.flatMap((page) => {
+    const publicPath = `/${defaultLocaleSlugs[page]}`;
+    const sources = new Set([`/${defaultLocale}/${defaultLocaleSlugs[page]}`, `/${defaultLocale}/${page}`]);
+    return [...sources].map((source) => ({ source, destination: publicPath, permanent: true }));
+  }),
+];
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -29,20 +45,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    return [
-      { source: "/", destination: "/tr", permanent: false },
-      ...Object.entries(trSlugs).map(([internal, slug]) => ({
-        source: `/tr/${internal}`,
-        destination: `/tr/${slug}`,
-        permanent: true,
-      })),
-    ];
+    return legacyPrefixRedirects;
   },
   async rewrites() {
-    return Object.entries(trSlugs).map(([internal, slug]) => ({
-      source: `/tr/${slug}`,
-      destination: `/tr/${internal}`,
-    }));
+    return prefixFreeRewrites;
   },
   async headers() {
     return [

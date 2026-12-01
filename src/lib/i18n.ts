@@ -5,7 +5,7 @@ export const defaultLocale: Locale = "tr";
 export const hasLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
-export type PageKey = "home" | "about" | "services" | "gallery" | "quote" | "contact";
+export type PageKey = "home" | "about" | "services" | "menus" | "gallery" | "quote" | "contact";
 
 /** Public URL segment of every page, per locale. */
 const slugs: Record<Locale, Record<PageKey, string>> = {
@@ -13,6 +13,7 @@ const slugs: Record<Locale, Record<PageKey, string>> = {
     home: "",
     about: "hakkimizda",
     services: "hizmetler",
+    menus: "menuler",
     gallery: "galeri",
     quote: "teklif-al",
     contact: "iletisim",
@@ -21,6 +22,7 @@ const slugs: Record<Locale, Record<PageKey, string>> = {
     home: "",
     about: "about",
     services: "services",
+    menus: "menus",
     gallery: "gallery",
     quote: "quote",
     contact: "contact",
@@ -29,17 +31,30 @@ const slugs: Record<Locale, Record<PageKey, string>> = {
 
 export const pageKeys = Object.keys(slugs.tr) as PageKey[];
 
+/** Public URL prefix per locale: the default locale (Turkish) has none. */
+const prefix = (locale: Locale) => (locale === defaultLocale ? "" : `/${locale}`);
+
+/** Public URL of a page, e.g. `/hakkimizda` (tr) or `/en/about` (en). */
 export function href(locale: Locale, page: PageKey): string {
   const slug = slugs[locale][page];
-  return slug ? `/${locale}/${slug}` : `/${locale}`;
+  if (slug) return `${prefix(locale)}/${slug}`;
+  return prefix(locale) || "/";
 }
 
-/** Resolve the page key from a public pathname such as `/tr/hakkimizda`. */
-export function pageKeyFromPath(pathname: string): PageKey {
-  const [, locale, slug = ""] = pathname.split("/");
-  if (!hasLocale(locale ?? "")) return "home";
-  const match = pageKeys.find((key) => slugs[locale as Locale][key] === slug);
-  return match ?? "home";
+/** Locale of a public pathname: `/en/...` is English, everything else Turkish. */
+export function localeFromPath(pathname: string): Locale {
+  const first = pathname.split("/")[1] ?? "";
+  return hasLocale(first) && first !== defaultLocale ? first : defaultLocale;
 }
+
+/** Resolve the page key from a public pathname such as `/hakkimizda` or `/en/about`. */
+export function pageKeyFromPath(pathname: string): PageKey {
+  const locale = localeFromPath(pathname);
+  const rest = pathname.slice(prefix(locale).length).split("/")[1] ?? "";
+  return pageKeys.find((key) => slugs[locale][key] === rest) ?? "home";
+}
+
+/** Turkish public slug for every internal route segment (used by next.config). */
+export const defaultLocaleSlugs = slugs[defaultLocale];
 
 export const ogLocale: Record<Locale, string> = { tr: "tr_TR", en: "en_US" };
