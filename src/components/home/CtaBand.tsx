@@ -11,10 +11,10 @@ type Props = {
 
 export function CtaBand({ title, text, primary, whatsappLabel }: Props) {
   return (
-    <section aria-labelledby="cta-title" className="on-dark grain relative overflow-hidden bg-bordo text-ivory">
+    <section aria-labelledby="cta-title" className="on-dark grain relative overflow-hidden bg-[linear-gradient(135deg,var(--color-bordo-deep)_0%,#4a0b16_55%,var(--color-wine-2)_100%)] text-ivory">
       <svg
         viewBox="0 0 40 40"
-        className="pointer-events-none absolute -right-24 -bottom-24 h-[28rem] w-[28rem] text-ivory/[0.06] md:h-[36rem] md:w-[36rem]"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-[28rem] w-[28rem] text-blush/[0.07] md:h-[36rem] md:w-[36rem]"
         aria-hidden="true"
       >
         <g fill="currentColor">

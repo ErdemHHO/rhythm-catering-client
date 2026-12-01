@@ -91,7 +91,7 @@ export function Footer({ locale }: { locale: Locale }) {
       </div>
 
       <div className="border-t border-ivory/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-ivory/55 sm:flex-row sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-6 pr-20 text-xs text-ivory/55 sm:flex-row sm:justify-between sm:pr-24">
           <p>
             © <CurrentYear /> {site.name}. {dict.footer.rights}
           </p>
