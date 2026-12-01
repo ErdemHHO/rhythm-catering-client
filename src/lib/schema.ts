@@ -1,0 +1,107 @@
+import { getDictionary } from "@/content";
+import { site, siteUrl } from "@/content/site";
+import { href, type Locale, type PageKey } from "./i18n";
+import { absoluteUrl } from "./seo";
+
+const orgId = `${siteUrl}/#organization`;
+
+/** Site-wide structured data: the catering business and the website. */
+export function organizationSchema(locale: Locale) {
+  const dict = getDictionary(locale);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "FoodEstablishment"],
+        "@id": orgId,
+        name: site.name,
+        legalName: site.legalName,
+        url: absoluteUrl(href(locale, "home")),
+        logo: absoluteUrl("/logo.svg"),
+        image: absoluteUrl(`/${locale}/opengraph-image`),
+        description: dict.meta.siteDescription,
+        telephone: site.phoneE164,
+        email: site.email,
+        servesCuisine: ["Catering", "Finger food", "Buffet"],
+        areaServed: { "@type": "Country", name: "Türkiye" },
+        knowsLanguage: ["tr", "en"],
+        sameAs: Object.values(site.social),
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "00:00",
+          closes: "23:59",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: site.phoneE164,
+          email: site.email,
+          contactType: "customer service",
+          availableLanguage: ["Turkish", "English"],
+          hoursAvailable: "Mo-Su 00:00-23:59",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: site.name,
+        inLanguage: locale,
+        publisher: { "@id": orgId },
+      },
+    ],
+  };
+}
+
+export function breadcrumbSchema(locale: Locale, page: PageKey) {
+  const dict = getDictionary(locale);
+  const items = [{ name: dict.common.home, url: absoluteUrl(href(locale, "home")) }];
+  if (page !== "home") items.push({ name: dict.nav[page], url: absoluteUrl(href(locale, page)) });
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function servicesSchema(locale: Locale) {
+  const dict = getDictionary(locale);
+  const pageUrl = absoluteUrl(href(locale, "services"));
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: dict.services.title,
+    url: pageUrl,
+    itemListElement: dict.services.items.map((s, i) => ({
+      "@type": "Offer",
+      position: i + 1,
+      itemOffered: {
+        "@type": "Service",
+        "@id": `${pageUrl}#${s.id}`,
+        name: s.title,
+        description: s.description,
+        serviceType: "Catering",
+        provider: { "@id": orgId },
+        areaServed: { "@type": "Country", name: "Türkiye" },
+      },
+    })),
+  };
+}
+
+export function contactPageSchema(locale: Locale) {
+  const { title, description } = getDictionary(locale).meta.pages.contact;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: title,
+    description,
+    url: absoluteUrl(href(locale, "contact")),
+    about: { "@id": orgId },
+  };
+}

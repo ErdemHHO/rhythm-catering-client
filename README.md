@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rhythm Catering — Kurumsal Web Sitesi
 
-## Getting Started
+Next.js 16 (App Router, Cache Components) · Tailwind CSS 4 · framer-motion · TypeScript.
 
-First, run the development server:
+## Komutlar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Yapı
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Yol | İçerik |
+| --- | --- |
+| `src/app/[lang]/` | TR/EN sayfalar: ana sayfa, hakkımızda, hizmetler, galeri, teklif al, iletişim |
+| `src/app/api/inquiry/route.ts` | İletişim ve teklif formu uç noktası (zod doğrulama, honeypot) |
+| `src/app/sitemap.ts`, `robots.ts`, `manifest.ts`, `[lang]/opengraph-image.tsx` | Teknik SEO |
+| `src/content/tr.ts`, `en.ts` | Tüm metinler (müşteri formundan) |
+| `src/content/site.ts` | İletişim bilgileri, sosyal hesaplar, referanslar, fotoğraflar |
+| `src/lib/seo.ts`, `schema.ts` | Metadata, canonical/hreflang ve Schema.org JSON-LD |
+| `src/components/` | Layout, hareket (framer-motion), form ve UI bileşenleri |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Türkçe sayfalar Türkçe URL'lerle yayınlanır (`/tr/hakkimizda`, `/tr/teklif-al` …); eşleme `next.config.ts` içindeki rewrite/redirect kurallarıyla yapılır.
 
-## Learn More
+## Ortam değişkenleri
 
-To learn more about Next.js, take a look at the following resources:
+`.env.example` dosyasını `.env.local` olarak kopyalayın:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `NEXT_PUBLIC_SITE_URL` — canonical, sitemap ve OG adresleri için gerçek alan adı.
+- `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL` — form e-postaları (Resend). Tanımlı değilse gönderimler yalnızca sunucu loguna yazılır.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Yayın öncesi yapılacaklar
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Gerçek logo (`src/components/layout/Logo.tsx`, `public/logo.svg`, `src/app/icon.svg`)
+- [ ] Gerçek fotoğraflar (`src/assets/photos/` — aynı dosya adlarıyla değiştirilebilir; şu an örnek Unsplash görselleri)
+- [ ] Alan adı (`NEXT_PUBLIC_SITE_URL`) ve Facebook sayfa adresi (`src/content/site.ts`)
+- [ ] Adres bilgisi gelirse Schema.org'a `address` eklenmesi (`src/lib/schema.ts`)
+- [ ] KVKK aydınlatma metni bağlantısı
