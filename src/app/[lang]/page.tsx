@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { MenusTeaser } from "@/components/home/MenusTeaser";
 import { ParallaxImage } from "@/components/home/ParallaxImage";
+import { Pillars } from "@/components/home/Pillars";
 import { Process } from "@/components/home/Process";
 import { References } from "@/components/home/References";
 import { ServiceCard } from "@/components/home/ServiceCard";
@@ -19,7 +20,7 @@ import { hasLocale, href } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
-const FEATURED = [0, 3, 5, 13, 6];
+const FEATURED = [0, 3, 5, 6, 13];
 const GALLERY = [4, 1, 7, 10];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -81,15 +82,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
 
         <div className="container-x mt-24 lg:mt-32">
-        <Stagger as="ul" className="grid gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {home.pillars.map((pillar, i) => (
-            <StaggerItem as="li" key={pillar.title} className="bg-ivory p-8 md:p-10">
-              <span className="font-serif text-5xl text-bordo/30 italic">0{i + 1}</span>
-              <h3 className="display mt-6 text-2xl text-ink md:text-[1.75rem]">{pillar.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-stone">{pillar.text}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
+          <Pillars pillars={home.pillars} />
         </div>
       </section>
 

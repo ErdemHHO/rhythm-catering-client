@@ -59,6 +59,26 @@ export const FileText = (p: IconProps) => (
     <path d="M14 3v5h5M9 13h6M9 17h4" />
   </Stroke>
 );
+export const Palette = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.9 0-1.2-.9-1.5-.9-2.5 0-1 .8-1.6 1.9-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z" />
+    <circle cx="7.5" cy="11.5" r="1" />
+    <circle cx="10" cy="7.5" r="1" />
+    <circle cx="14.5" cy="7.5" r="1" />
+  </Stroke>
+);
+export const Sparkles = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z" />
+    <path d="M19 3v4M17 5h4M5.5 17v3M4 18.5h3" />
+  </Stroke>
+);
+export const Layers = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="m12 3 9 4.5-9 4.5-9-4.5z" />
+    <path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
+  </Stroke>
+);
 export const ArrowRight = (p: IconProps) => (
   <Stroke {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />
