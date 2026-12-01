@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getDictionary } from "@/content";
 import { hasLocale, locales } from "@/lib/i18n";
@@ -13,6 +15,8 @@ export function generateStaticParams() {
 export default async function OgImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const dict = getDictionary(hasLocale(lang) ? lang : "tr");
+  const logo = await readFile(join(process.cwd(), "public/brand/logo-ivory.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -29,21 +33,7 @@ export default async function OgImage({ params }: { params: Promise<{ lang: stri
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <svg width="64" height="64" viewBox="0 0 40 40">
-            <g fill="#f5f0e6">
-              <path d="M11 2 18 9 11 16 4 9Z" />
-              <path d="M29 2 36 9 29 16 22 9Z" opacity=".55" />
-              <path d="M11 24 18 31 11 38 4 31Z" opacity=".55" />
-              <path d="M29 24 36 31 29 38 22 31Z" />
-              <path d="M20 13.5 26.5 20 20 26.5 13.5 20Z" />
-            </g>
-          </svg>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 44, letterSpacing: 10, fontWeight: 600 }}>RHYTHM</div>
-            <div style={{ fontSize: 16, letterSpacing: 14, opacity: 0.8, fontFamily: "sans-serif" }}>CATERING</div>
-          </div>
-        </div>
+        <img src={logoSrc} width={257} height={120} alt="" />
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, maxWidth: 980 }}>{dict.home.title.join(" ")}</div>
           <div style={{ fontSize: 26, color: "#e3c4bb", fontFamily: "sans-serif", letterSpacing: 2 }}>
