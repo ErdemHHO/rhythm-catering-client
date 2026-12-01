@@ -7,13 +7,23 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { Dictionary } from "@/content";
 import { site } from "@/content/site";
 import { href, locales, pageKeyFromPath, type Locale, type PageKey } from "@/lib/i18n";
-import { Close, Menu } from "../ui/icons";
+import { BookOpen, Close, FileText, Home, Image, Info, Mail, Menu, Utensils } from "../ui/icons";
 import { SocialLinks } from "../ui/SocialLinks";
 import { Logo } from "./Logo";
 
 const navPages: PageKey[] = ["about", "services", "menus", "gallery", "contact"];
 const mobilePages: PageKey[] = ["home", "about", "services", "menus", "gallery", "quote", "contact"];
 const ease = [0.22, 1, 0.36, 1] as const;
+
+const pageIcons: Record<PageKey, typeof Home> = {
+  home: Home,
+  about: Info,
+  services: Utensils,
+  menus: BookOpen,
+  gallery: Image,
+  quote: FileText,
+  contact: Mail,
+};
 
 type Props = { locale: Locale; nav: Dictionary["nav"]; available: string };
 
@@ -172,9 +182,16 @@ export function Header({ locale, nav, available }: Props) {
                       href={href(locale, page)}
                       onClick={() => setOpen(false)}
                       aria-current={current === page ? "page" : undefined}
-                      className="group flex items-baseline gap-4 py-1.5 font-serif text-[2.3rem] leading-tight sm:text-5xl"
+                      className="group flex items-center gap-4 py-1.5 font-serif text-[2.3rem] leading-tight sm:text-5xl"
                     >
-                      <span className="font-sans text-xs tracking-[0.2em] text-blush">0{i + 1}</span>
+                      {(() => {
+                        const Icon = pageIcons[page];
+                        return (
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blush/30 text-blush transition-colors group-hover:bg-blush group-hover:text-wine">
+                            <Icon size={18} />
+                          </span>
+                        );
+                      })()}
                       <span className={current === page ? "italic text-blush" : "transition-colors group-hover:text-blush"}>
                         {nav[page]}
                       </span>

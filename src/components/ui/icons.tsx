@@ -22,6 +22,43 @@ function Stroke({ size = 20, children, ...props }: IconProps) {
   );
 }
 
+export const Home = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M3 11.5 12 4l9 7.5" />
+    <path d="M5.5 10v9.5h13V10M10 19.5v-5h4v5" />
+  </Stroke>
+);
+export const Info = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="12" cy="12" r="9.5" />
+    <path d="M12 11v5.5M12 7.5v.01" />
+  </Stroke>
+);
+export const Utensils = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10" />
+    <path d="M17 21V3c-2.5 1.5-3.5 4.5-3.5 8h3.5" />
+  </Stroke>
+);
+export const BookOpen = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M2.5 5.5c3-1.2 6-1 9.5 1v13c-3.5-2-6.5-2.2-9.5-1z" />
+    <path d="M21.5 5.5c-3-1.2-6-1-9.5 1v13c3.5-2 6.5-2.2 9.5-1z" />
+  </Stroke>
+);
+export const Image = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <circle cx="9" cy="10" r="1.8" />
+    <path d="m21 16-5-5-8 9" />
+  </Stroke>
+);
+export const FileText = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5M9 13h6M9 17h4" />
+  </Stroke>
+);
 export const ArrowRight = (p: IconProps) => (
   <Stroke {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />
