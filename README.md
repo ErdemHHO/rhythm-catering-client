@@ -23,7 +23,7 @@ npm run lint
 | `src/lib/seo.ts`, `schema.ts` | Metadata, canonical/hreflang ve Schema.org JSON-LD |
 | `src/components/` | Layout, hareket (framer-motion), form ve UI bileşenleri |
 
-Türkçe sayfalar Türkçe URL'lerle yayınlanır (`/tr/hakkimizda`, `/tr/teklif-al` …); eşleme `next.config.ts` içindeki rewrite/redirect kurallarıyla yapılır.
+Türkçe varsayılan dildir ve öneksiz, Türkçe URL'lerle yayınlanır (`/`, `/hakkimizda`, `/menuler`, `/teklif-al` …); İngilizce `/en` önekini kullanır (`/en/about` …). Dosya sistemindeki rotalar `/[lang]/<sayfa>` yapısındadır; eşleme `next.config.ts` içindeki rewrite kurallarıyla yapılır ve eski `/tr/...` adresleri kalıcı (308) olarak öneksiz sürüme yönlendirilir.
 
 ## Ortam değişkenleri
 
@@ -32,10 +32,17 @@ Türkçe sayfalar Türkçe URL'lerle yayınlanır (`/tr/hakkimizda`, `/tr/teklif
 - `NEXT_PUBLIC_SITE_URL` — canonical, sitemap ve OG adresleri için gerçek alan adı.
 - `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL` — form e-postaları (Resend). Tanımlı değilse gönderimler yalnızca sunucu loguna yazılır.
 
+## İçerik kaynakları
+
+- Web sitesi içerik formu (metinler, hizmetler, referanslar)
+- Rhythm Group tanıtım dosyası (fotoğraflar, adres, referans logoları, grup hizmetleri)
+- Rhythm Catering fuar menüsü (Signature, Select, Starter, Lunch Box, Refreshment Bar → `src/content/menus.ts`)
+
 ## Yayın öncesi yapılacaklar
 
-- [ ] Gerçek logo (`src/components/layout/Logo.tsx`, `public/logo.svg`, `src/app/icon.svg`)
-- [ ] Gerçek fotoğraflar (`src/assets/photos/` — aynı dosya adlarıyla değiştirilebilir; şu an örnek Unsplash görselleri)
-- [ ] Alan adı (`NEXT_PUBLIC_SITE_URL`) ve Facebook sayfa adresi (`src/content/site.ts`)
-- [ ] Adres bilgisi gelirse Schema.org'a `address` eklenmesi (`src/lib/schema.ts`)
+- [ ] Alan adı (`NEXT_PUBLIC_SITE_URL`)
+- [ ] Facebook sayfa adresi (`src/content/site.ts` — dokümanlarda yer almıyor)
+- [ ] Telefon numaralarının teyidi (form: 0541 288 46 21, broşür: 0538 024 73 21; ikisi de yayında)
+- [ ] Büyük görseller (hero, sayfa başlıkları, çoğu hizmet) temsili stok fotoğraf; firmanın profesyonel çekimleri gelirse `src/assets/photos/` içinde aynı adlarla değiştirilebilir
 - [ ] KVKK aydınlatma metni bağlantısı
+- [ ] Logo için vektör (SVG) dosya gelirse `public/brand/logo-mask.png` yerine kullanılması
