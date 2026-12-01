@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ArrowRight } from "@/components/ui/icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { getDictionary } from "@/content";
-import { photos } from "@/content/site";
+import { photos } from "@/content/photos";
 import { hasLocale, href } from "@/lib/i18n";
 import { breadcrumbSchema, servicesSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";

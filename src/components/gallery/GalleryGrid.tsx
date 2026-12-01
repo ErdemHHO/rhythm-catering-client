@@ -3,7 +3,7 @@
 import { AnimatePresence, m } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { photos, type PhotoKey } from "@/content/site";
+import { photos, type PhotoKey } from "@/content/photos";
 import { ease } from "../motion/Reveal";
 import { ChevronLeft, ChevronRight, Close, Plus } from "../ui/icons";
 

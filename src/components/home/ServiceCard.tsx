@@ -3,7 +3,7 @@
 import { m } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { photos, type PhotoKey } from "@/content/site";
+import { photos, type PhotoKey } from "@/content/photos";
 import { ease } from "../motion/Reveal";
 import { ArrowUpRight } from "../ui/icons";
 

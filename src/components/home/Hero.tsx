@@ -3,7 +3,8 @@
 import { m, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
-import { photos, site } from "@/content/site";
+import { photos } from "@/content/photos";
+import { site } from "@/content/site";
 import { ease } from "../motion/Reveal";
 import { ButtonLink } from "../ui/Button";
 
@@ -17,6 +18,7 @@ type Props = {
   available: string;
 };
 
+/** Full-bleed hero with a slow settle-in zoom and scroll parallax. */
 export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel, available }: Props) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -114,7 +116,10 @@ export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel, av
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blush opacity-60 motion-reduce:hidden" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-blush" />
           </span>
-          {available} · <a href={`tel:${site.phoneE164}`} className="hover:text-ivory">{site.phoneDisplay}</a>
+          {available} ·{" "}
+          <a href={`tel:${site.phoneE164}`} className="hover:text-ivory">
+            {site.phoneDisplay}
+          </a>
         </span>
         <a href="#intro" className="hidden items-center gap-3 hover:text-ivory sm:flex">
           {scrollLabel}
