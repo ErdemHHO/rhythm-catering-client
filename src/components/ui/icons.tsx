@@ -32,6 +32,11 @@ export const ArrowUpRight = (p: IconProps) => (
     <path d="M7 17 17 7M8 7h9v9" />
   </Stroke>
 );
+export const ArrowUp = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </Stroke>
+);
 export const ChevronLeft = (p: IconProps) => (
   <Stroke {...p}>
     <path d="m15 18-6-6 6-6" />
@@ -51,6 +56,12 @@ export const Mail = (p: IconProps) => (
   <Stroke {...p}>
     <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
     <path d="m3 6 9 7 9-7" />
+  </Stroke>
+);
+export const MapPin = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+    <circle cx="12" cy="10" r="3" />
   </Stroke>
 );
 export const Clock = (p: IconProps) => (

@@ -11,8 +11,8 @@ import { Close, Menu } from "../ui/icons";
 import { SocialLinks } from "../ui/SocialLinks";
 import { Logo } from "./Logo";
 
-const navPages: PageKey[] = ["about", "services", "gallery", "contact"];
-const mobilePages: PageKey[] = ["home", "about", "services", "gallery", "quote", "contact"];
+const navPages: PageKey[] = ["about", "services", "menus", "gallery", "contact"];
+const mobilePages: PageKey[] = ["home", "about", "services", "menus", "gallery", "quote", "contact"];
 const ease = [0.22, 1, 0.36, 1] as const;
 
 type Props = { locale: Locale; nav: Dictionary["nav"]; available: string };
@@ -79,11 +79,11 @@ export function Header({ locale, nav, available }: Props) {
             className="relative z-50 rounded-sm"
             aria-label={`${site.name} — ${nav.home}`}
           >
-            <Logo className={open ? "text-ivory" : solid ? "text-bordo" : "text-ivory"} />
+            <Logo className={`h-11 transition-colors duration-500 md:h-13 ${open ? "text-ivory" : solid ? "text-bordo" : "text-ivory"}`} />
           </Link>
 
           <nav aria-label={nav.primary} className="hidden lg:block">
-            <ul className="flex items-center gap-9">
+            <ul className="flex items-center gap-7 xl:gap-9">
               {navPages.map((page) => (
                 <li key={page}>
                   <Link
@@ -172,7 +172,7 @@ export function Header({ locale, nav, available }: Props) {
                       href={href(locale, page)}
                       onClick={() => setOpen(false)}
                       aria-current={current === page ? "page" : undefined}
-                      className="group flex items-baseline gap-4 py-2 font-serif text-[2.6rem] leading-tight sm:text-5xl"
+                      className="group flex items-baseline gap-4 py-1.5 font-serif text-[2.3rem] leading-tight sm:text-5xl"
                     >
                       <span className="font-sans text-xs tracking-[0.2em] text-blush">0{i + 1}</span>
                       <span className={current === page ? "italic text-blush" : "transition-colors group-hover:text-blush"}>

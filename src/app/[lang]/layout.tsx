@@ -3,7 +3,8 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
+import { BackToTop } from "@/components/layout/BackToTop";
+import { ScrollToTopOnNavigate } from "@/components/layout/ScrollToTopOnNavigate";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getDictionary } from "@/content";
@@ -59,11 +60,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <JsonLd data={organizationSchema(lang)} />
         <MotionProvider>
           <Header locale={lang} nav={dict.nav} available={dict.common.available} />
-          <main id="main" className="flex-1">
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
           <Footer locale={lang} />
-          <WhatsAppFab label={dict.common.whatsapp} />
+          <BackToTop label={dict.common.backToTop} />
+          <ScrollToTopOnNavigate />
         </MotionProvider>
       </body>
     </html>
