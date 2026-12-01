@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GroupSection } from "@/components/about/GroupSection";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/home/CtaBand";
 import { ParallaxImage } from "@/components/home/ParallaxImage";
@@ -9,7 +10,7 @@ import { Check } from "@/components/ui/icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getDictionary } from "@/content";
-import { photos } from "@/content/site";
+import { photos } from "@/content/photos";
 import { hasLocale, href } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -42,7 +43,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           <div className="lg:col-span-5">
             <ParallaxImage
               src={photos.chef}
-              alt={lang === "tr" ? "Mutfakta tabağı özenle hazırlayan şef" : "A chef carefully finishing a plate in the kitchen"}
+              alt={lang === "tr" ? "Tabağa son dokunuşları yapan şef" : "A chef adding the finishing touches to a plate"}
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="aspect-[4/5] rounded-[1.25rem]"
             />
@@ -61,6 +62,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </div>
         </div>
       </section>
+
+      <GroupSection locale={lang} />
 
       {/* Vision & mission */}
       <section aria-label={`${about.visionTitle} & ${about.missionTitle}`} className="on-dark grain bg-wine py-24 text-ivory md:py-32">

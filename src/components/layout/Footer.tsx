@@ -2,12 +2,12 @@ import Link from "next/link";
 import { getDictionary } from "@/content";
 import { site } from "@/content/site";
 import { href, type Locale, type PageKey } from "@/lib/i18n";
-import { Clock, Mail, Phone } from "../ui/icons";
+import { Clock, Instagram, Mail, MapPin, Phone } from "../ui/icons";
 import { SocialLinks } from "../ui/SocialLinks";
 import { CurrentYear } from "./CurrentYear";
 import { Logo } from "./Logo";
 
-const pages: PageKey[] = ["home", "about", "services", "gallery", "quote", "contact"];
+const pages: PageKey[] = ["home", "about", "services", "menus", "gallery", "quote", "contact"];
 
 export function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -17,11 +17,19 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Link href={href(locale, "home")} aria-label={`${site.name} — ${dict.nav.home}`} className="inline-block">
-            <Logo />
+            <Logo className="h-20" />
           </Link>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/70">{dict.footer.tagline}</p>
           <p className="mt-8 mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-blush">{dict.footer.follow}</p>
           <SocialLinks tone="dark" />
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ivory/70">
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-ivory">
+              <Instagram size={15} /> @rhythmcatering
+            </a>
+            <a href={site.social.instagramGroup} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-ivory">
+              <Instagram size={15} /> @rhythmmgroup
+            </a>
+          </div>
         </div>
 
         <nav aria-labelledby="footer-explore" className="lg:col-span-3">
@@ -45,10 +53,31 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="lg:col-span-4">
           <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-blush">{dict.footer.contact}</h2>
           <address className="mt-5 space-y-4 not-italic">
-            <a href={`tel:${site.phoneE164}`} className="flex items-center gap-3 text-ivory/85 hover:text-ivory">
-              <Phone size={18} className="text-blush" />
-              {site.phoneDisplay}
+            <a
+              href={site.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 text-ivory/85 hover:text-ivory"
+            >
+              <MapPin size={18} className="mt-0.5 shrink-0 text-blush" />
+              <span>
+                {site.address.street}
+                <br />
+                {site.address.district} / {site.address.city}
+              </span>
             </a>
+            <p className="flex items-center gap-3 text-ivory/85">
+              <Phone size={18} className="shrink-0 text-blush" />
+              <span>
+                <a href={`tel:${site.phoneE164}`} className="hover:text-ivory">
+                  {site.phoneDisplay}
+                </a>
+                {" · "}
+                <a href={`tel:${site.phone2E164}`} className="hover:text-ivory">
+                  {site.phone2Display}
+                </a>
+              </span>
+            </p>
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-ivory/85 hover:text-ivory">
               <Mail size={18} className="text-blush" />
               {site.email}
@@ -66,7 +95,9 @@ export function Footer({ locale }: { locale: Locale }) {
           <p>
             © <CurrentYear /> {site.name}. {dict.footer.rights}
           </p>
-          <p>{dict.footer.photoCredit}</p>
+          <a href={site.groupWebsite} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+            {dict.footer.group}
+          </a>
         </div>
       </div>
     </footer>

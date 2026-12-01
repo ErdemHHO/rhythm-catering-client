@@ -20,6 +20,11 @@ const en: Dictionary = {
         description:
           "13 services including trade fair and corporate catering, cocktail and finger food, coffee breaks, bar service, staffing and equipment rental.",
       },
+      menus: {
+        title: "Trade Fair Menus | Signature, Select, Starter, Lunch Box",
+        description:
+          "Rhythm Catering trade fair menus: Signature, Select and Starter hospitality menus, a four-day Lunch Box plan and an alcohol-free Refreshment Bar.",
+      },
       gallery: {
         title: "Gallery | Moments from Rhythm Catering Events",
         description:
@@ -41,6 +46,7 @@ const en: Dictionary = {
     home: "Home",
     about: "About",
     services: "Services",
+    menus: "Menus",
     gallery: "Gallery",
     quote: "Get a Quote",
     contact: "Contact",
@@ -59,6 +65,7 @@ const en: Dictionary = {
     writeUs: "Email us",
     whatsapp: "Message on WhatsApp",
     available: "Available 24/7",
+    backToTop: "Back to top",
     home: "Home",
   },
   home: {
@@ -122,6 +129,11 @@ const en: Dictionary = {
         text: "We handle teardown and clear-out after the event, so you can focus on the outcome.",
       },
     ],
+    menusEyebrow: "Trade Fair Menus",
+    menusTitle: "Menus designed for your stand",
+    menusText:
+      "From the Signature, Select and Starter hospitality menus to a four-day Lunch Box plan and an alcohol-free Refreshment Bar — every menu can be tailored to your needs.",
+    menusCta: "Explore the menus",
     referencesEyebrow: "References",
     referencesTitle: "Brands that trust us",
     galleryEyebrow: "Gallery",
@@ -146,6 +158,19 @@ const en: Dictionary = {
     missionTitle: "Our Mission",
     mission:
       "To understand the unique needs of every event and deliver high-quality, creative and personalised catering solutions; to add value to our partners through professional service and give their guests unforgettable experiences.",
+    groupEyebrow: "Rhythm Group",
+    groupTitle: "Catering, staffing and event services under one roof",
+    groupText:
+      "Rhythm Catering is the catering brand of Rhythm Group, which brings together catering, human resources and event services. With an experienced team, strong operational infrastructure and a quality-first approach, we plan every project meticulously and turn your events into unforgettable experiences.",
+    groupServices: [
+      "Catering & Hospitality",
+      "Corporate Receptions & Launches",
+      "Hostess & Staff Supply",
+      "Coffee Break Services",
+      "Trade Fair Organisation",
+      "Brand Activations",
+    ],
+    groupLink: "Rhythm Group website",
     differenceEyebrow: "Our difference",
     differenceTitle: "What sets us apart",
     difference: [
@@ -185,7 +210,7 @@ const en: Dictionary = {
         title: "Trade Fair Catering",
         description:
           "Stand-specific food, beverages, hospitality and professional service at national and international trade fairs.",
-        photo: "fair",
+        photo: "fairFingerFood",
       },
       {
         id: "corporate-event-catering",
@@ -206,7 +231,7 @@ const en: Dictionary = {
         title: "Cocktail & Finger Food",
         description:
           "Creative, modern and elegantly presented bites, canapés and hand-served treats tailored to your concept.",
-        photo: "plated",
+        photo: "cocktails",
       },
       {
         id: "buffet-plated-service",
@@ -243,7 +268,8 @@ const en: Dictionary = {
       {
         id: "professional-staffing",
         title: "Professional Staffing",
-        description: "Chefs, cooks, waiters, baristas, bartenders, hosts, hostesses and interpreters.",
+        description:
+          "Chefs, cooks, waiters, baristas, bartenders, hosts, hostesses and interpreters — trained and dressed for your event.",
         photo: "chef",
       },
       {
@@ -264,7 +290,22 @@ const en: Dictionary = {
         description: "Pre-event planning, setup, delivery, on-site coordination and post-event teardown management.",
         photo: "tent",
       },
+      {
+        id: "hostess-brand-activation",
+        title: "Hostesses & Brand Activation",
+        description:
+          "Experienced hostess teams and activation concepts for stand reception, product promotion and brand activations.",
+        photo: "brandActivation",
+      },
     ],
+  },
+  menus: {
+    eyebrow: "Menus",
+    title: "Our trade fair menus",
+    lead: "Menus created to welcome your stand visitors, keep your team going all day and bring colour to your stand. Every menu can be tailored to your needs.",
+    tabsLabel: "Choose a menu",
+    customTitle: "Let's design your menu together",
+    customText: "We can combine menus or create a bespoke one based on your guest count, event duration and concept.",
   },
   gallery: {
     eyebrow: "Gallery",
@@ -275,18 +316,24 @@ const en: Dictionary = {
     previous: "Previous image",
     next: "Next image",
     items: [
-      { photo: "hero", alt: "A gourmet plate garnished with vegetables served on an elegant table" },
+      { photo: "hero", alt: "A gourmet plate garnished with vegetables on an elegant table" },
+      { photo: "dessertWall", alt: "Dessert cups and tartlets on tiered stands in front of a green wall" },
       { photo: "buffet", alt: "A buffet of hot dishes decorated with white flowers" },
-      { photo: "cocktails", alt: "Three colourful fruit and mint cocktails lined up on a bar counter" },
-      { photo: "tableFlowers", alt: "A long reception table set with floral arrangements and glassware" },
-      { photo: "concert", alt: "A large concert crowd under a light show" },
-      { photo: "plated", alt: "Grilled salmon served with a vegetable garnish" },
-      { photo: "coffee", alt: "Hands toasting cups of coffee topped with latte art" },
-      { photo: "grill", alt: "A mixed grill platter served with roasted vegetables and sauces" },
-      { photo: "conference", alt: "Attendees listening to a presentation in a congress hall" },
-      { photo: "pour", alt: "A cocktail being poured over ice with an orange peel" },
-      { photo: "rooftop", alt: "A terrace event space lit up in the evening" },
+      { photo: "fairFingerFood", alt: "Mini skewered sandwiches at a trade fair stand beside a Turkish flag" },
+      { photo: "cocktails", alt: "Three fruit and mint cocktails lined up on a bar counter" },
+      { photo: "tableFlowers", alt: "A long reception table set with flowers and glassware" },
+      { photo: "canapeTiers", alt: "Canapés arranged on tiered trays inside a stand" },
+      { photo: "plated", alt: "Grilled salmon with a vegetable garnish" },
+      { photo: "coolLime", alt: "Cool Lime bottles served in an iced bucket" },
+      { photo: "coffee", alt: "Cups of coffee with latte art raised in a toast" },
+      { photo: "charcuterie", alt: "A wooden serving board decorated with orchids and greenery" },
+      { photo: "grill", alt: "A mixed grill platter with roasted vegetables and sauces" },
+      { photo: "serviceTeam", alt: "The Rhythm service team in waistcoat uniforms at an event entrance" },
+      { photo: "pour", alt: "A cocktail poured over ice with an orange peel" },
+      { photo: "sarmaPlatter", alt: "Stuffed vine leaves presented on a stand decorated with orchids" },
       { photo: "banquet", alt: "A ballroom set with round tables beneath chandeliers" },
+      { photo: "brownies", alt: "Brownies and dessert cups lined up on metal trays" },
+      { photo: "rooftop", alt: "A terrace event space lit up in the evening" },
     ],
   },
   quote: {
@@ -309,6 +356,9 @@ const en: Dictionary = {
     phone: "Phone",
     email: "Email",
     hours: "Working hours",
+    address: "Address",
+    directions: "Get directions",
+    mapTitle: "Rhythm Catering office location — Google Maps",
     hoursValue: "24 hours, 7 days a week",
     social: "Social media",
     formTitle: "Send a message",
@@ -370,7 +420,7 @@ const en: Dictionary = {
     contact: "Contact",
     follow: "Follow us",
     rights: "All rights reserved.",
-    photoCredit: "Images are for illustration.",
+    group: "A Rhythm Group brand.",
   },
   notFound: {
     title: "We couldn't find that page",

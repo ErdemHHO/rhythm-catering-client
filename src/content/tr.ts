@@ -1,4 +1,4 @@
-import type { PhotoKey } from "./site";
+import type { PhotoKey } from "./photos";
 
 export type ServiceItem = {
   id: string;
@@ -27,6 +27,11 @@ const tr = {
         description:
           "Fuar ve kurumsal etkinlik catering'i, kokteyl ve finger food, coffee break, bar hizmetleri, personel tedariği ve ekipman kiralama dahil 13 hizmet.",
       },
+      menus: {
+        title: "Fuar Menüleri | Signature, Select, Starter, Lunch Box",
+        description:
+          "Rhythm Catering fuar menüleri: Signature, Select ve Starter ikram menüleri, 4 günlük Lunch Box planı ve alkolsüz kokteyllerden oluşan Refreshment Bar.",
+      },
       gallery: {
         title: "Galeri | Rhythm Catering Etkinliklerinden Kareler",
         description:
@@ -48,6 +53,7 @@ const tr = {
     home: "Ana Sayfa",
     about: "Hakkımızda",
     services: "Hizmetler",
+    menus: "Menüler",
     gallery: "Galeri",
     quote: "Teklif Al",
     contact: "İletişim",
@@ -66,6 +72,7 @@ const tr = {
     writeUs: "Bize yazın",
     whatsapp: "WhatsApp ile yazın",
     available: "7/24 ulaşılabilir",
+    backToTop: "Sayfanın başına dön",
     home: "Ana Sayfa",
   },
   home: {
@@ -129,6 +136,11 @@ const tr = {
         text: "Etkinlik sonrası söküm ve toplama süreçlerini titizlikle tamamlarız; siz yalnızca sonuca odaklanırsınız.",
       },
     ],
+    menusEyebrow: "Fuar Menüleri",
+    menusTitle: "Standınıza özel hazırlanmış menüler",
+    menusText:
+      "Signature, Select ve Starter ikram menülerinden 4 günlük Lunch Box planına ve alkolsüz kokteyllerle Refreshment Bar'a kadar; her menü ihtiyacınıza göre özelleştirilebilir.",
+    menusCta: "Menüleri inceleyin",
     referencesEyebrow: "Referanslar",
     referencesTitle: "Bize güvenen markalar",
     galleryEyebrow: "Galeri",
@@ -154,6 +166,19 @@ const tr = {
     missionTitle: "Misyonumuz",
     mission:
       "Her etkinliğin kendine özgü ihtiyaçlarını anlayarak kaliteli, yaratıcı ve kişiselleştirilmiş catering çözümleri sunmak; profesyonel hizmet anlayışımızla iş ortaklarımıza değer katmak ve misafirlerine unutulmaz deneyimler yaşatmak.",
+    groupEyebrow: "Rhythm Group",
+    groupTitle: "Catering, insan kaynakları ve organizasyon tek çatı altında",
+    groupText:
+      "Rhythm Catering, catering, insan kaynakları ve organizasyon hizmetlerini bir araya getiren Rhythm Group'un catering markasıdır. Deneyimli ekibimiz, güçlü operasyon altyapımız ve kalite odaklı hizmet anlayışımızla her projeyi titizlikle planlıyor; etkinliklerinizi kusursuz operasyonlarla unutulmaz deneyimlere dönüştürüyoruz.",
+    groupServices: [
+      "Catering & İkram Hizmetleri",
+      "Kurumsal Davet ve Lansmanlar",
+      "Hostes & Personel Temini",
+      "Coffee Break Hizmetleri",
+      "Fuar Organizasyonları",
+      "Marka Aktivasyonları",
+    ],
+    groupLink: "Rhythm Group web sitesi",
     differenceEyebrow: "Farkımız",
     differenceTitle: "Bizi farklı kılan",
     difference: [
@@ -193,7 +218,7 @@ const tr = {
         title: "Fuar Catering Hizmetleri",
         description:
           "Ulusal ve uluslararası fuarlarda stantlara özel yiyecek, içecek, ikram ve profesyonel servis hizmetleri.",
-        photo: "fair",
+        photo: "fairFingerFood",
       },
       {
         id: "kurumsal-etkinlik",
@@ -214,7 +239,7 @@ const tr = {
         title: "Kokteyl ve Finger Food",
         description:
           "Etkinliğin konseptine uygun, yaratıcı, modern ve şık sunumlu atıştırmalıklar, kanepeler ve elde servis edilen ikramlar.",
-        photo: "plated",
+        photo: "cocktails",
       },
       {
         id: "acik-bufe-tabak-servis",
@@ -254,7 +279,8 @@ const tr = {
       {
         id: "personel-tedarigi",
         title: "Profesyonel Personel Tedariği",
-        description: "Şef, aşçı, garson, barista, barmen, host, hostes ve tercüman hizmetleri.",
+        description:
+          "Şef, aşçı, garson, barista, barmen, host, hostes ve tercüman temini; etkinliğinize uygun kıyafet ve eğitimli ekip.",
         photo: "chef",
       },
       {
@@ -277,7 +303,22 @@ const tr = {
           "Etkinlik öncesi planlama, kurulum, sevkiyat, saha koordinasyonu ve etkinlik sonrası söküm süreçlerinin yönetimi.",
         photo: "tent",
       },
+      {
+        id: "hostes-marka-aktivasyonu",
+        title: "Hostes ve Marka Aktivasyonu",
+        description:
+          "Fuar standı karşılama, ürün tanıtımı ve marka aktivasyonları için deneyimli hostes ekipleri ve aktivasyon kurguları.",
+        photo: "brandActivation",
+      },
     ] satisfies ServiceItem[],
+  },
+  menus: {
+    eyebrow: "Menüler",
+    title: "Fuar menülerimiz",
+    lead: "Stant ziyaretçilerinizi ağırlamak, ekibinizi gün boyu beslemek ve standınıza renk katmak için hazırladığımız menüler. Tüm menüler ihtiyacınıza göre özelleştirilebilir.",
+    tabsLabel: "Menü seçimi",
+    customTitle: "Menünüzü birlikte kurgulayalım",
+    customText: "Misafir sayınıza, etkinlik süresine ve konseptinize göre menüleri birleştirebilir veya size özel bir menü hazırlayabiliriz.",
   },
   gallery: {
     eyebrow: "Galeri",
@@ -289,17 +330,23 @@ const tr = {
     next: "Sonraki görsel",
     items: [
       { photo: "hero", alt: "Şık bir masada servis edilen, sebzelerle süslenmiş gurme tabak" },
-      { photo: "buffet", alt: "Beyaz çiçeklerle süslenmiş, sıcak yemeklerin yer aldığı açık büfe düzeni" },
-      { photo: "cocktails", alt: "Bar tezgâhında sıralanmış meyveli ve naneli üç renkli kokteyl" },
+      { photo: "dessertWall", alt: "Yeşil duvar önünde katlı standlarda sunulan tatlı kupları ve tartlar" },
+      { photo: "buffet", alt: "Beyaz çiçeklerle süslenmiş, sıcak yemeklerin yer aldığı açık büfe" },
+      { photo: "fairFingerFood", alt: "Fuar standında Türk bayrağı eşliğinde sunulan kürdanlı mini sandviçler" },
+      { photo: "cocktails", alt: "Bar tezgâhında sıralanmış meyveli ve naneli üç kokteyl" },
       { photo: "tableFlowers", alt: "Çiçek aranjmanlı, kadehlerin dizildiği uzun davet masası" },
-      { photo: "concert", alt: "Işık gösterisi eşliğinde kalabalık bir konser alanı" },
+      { photo: "canapeTiers", alt: "Stant içinde katlı tepsilerde dizilmiş kanepeler" },
       { photo: "plated", alt: "Sebze garnitürlü ızgara somon tabağı" },
+      { photo: "coolLime", alt: "Buzlu kova içinde servis edilen Cool Lime içecek şişeleri" },
       { photo: "coffee", alt: "Latte art yapılmış kahvelerle tokuşturulan fincanlar" },
-      { photo: "grill", alt: "Közlenmiş sebzeler ve soslarla sunulan karışık ızgara tabağı" },
-      { photo: "conference", alt: "Kongre salonunda sunumu dinleyen katılımcılar" },
+      { photo: "charcuterie", alt: "Orkide ve yeşilliklerle süslenmiş ahşap sunum tahtası" },
+      { photo: "grill", alt: "Közlenmiş sebzeler ve soslarla sunulan karışık ızgara" },
+      { photo: "serviceTeam", alt: "Yelekli üniformalarıyla etkinlik girişinde duran Rhythm servis ekibi" },
       { photo: "pour", alt: "Buzlu bardağa portakal kabuğuyla hazırlanan kokteyl servisi" },
-      { photo: "rooftop", alt: "Akşam ışıklarıyla aydınlatılmış teras davet alanı" },
+      { photo: "sarmaPlatter", alt: "Orkidelerle süslenmiş stantta yaprak sarma sunumu" },
       { photo: "banquet", alt: "Avizeler altında yuvarlak masalarla kurulmuş balo salonu" },
+      { photo: "brownies", alt: "Metal tepsilerde dizilmiş brownie ve tatlı kupları" },
+      { photo: "rooftop", alt: "Akşam ışıklarıyla aydınlatılmış teras davet alanı" },
     ] satisfies { photo: PhotoKey; alt: string }[],
   },
   quote: {
@@ -322,6 +369,9 @@ const tr = {
     phone: "Telefon",
     email: "E-posta",
     hours: "Çalışma saatleri",
+    address: "Adres",
+    directions: "Yol tarifi alın",
+    mapTitle: "Rhythm Catering ofis konumu — Google Haritalar",
     hoursValue: "7 gün 24 saat",
     social: "Sosyal medya",
     formTitle: "Mesaj gönderin",
@@ -383,7 +433,7 @@ const tr = {
     contact: "İletişim",
     follow: "Bizi takip edin",
     rights: "Tüm hakları saklıdır.",
-    photoCredit: "Görseller temsilidir.",
+    group: "Bir Rhythm Group markasıdır.",
   },
   notFound: {
     title: "Aradığınız sayfa bulunamadı",
