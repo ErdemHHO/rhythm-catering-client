@@ -4,6 +4,7 @@ import Image from "next/image";
 import { CtaBand } from "@/components/home/CtaBand";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
+import { MenusTeaser } from "@/components/home/MenusTeaser";
 import { ParallaxImage } from "@/components/home/ParallaxImage";
 import { Process } from "@/components/home/Process";
 import { References } from "@/components/home/References";
@@ -13,13 +14,13 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getDictionary } from "@/content";
-import { photos } from "@/content/site";
+import { photos } from "@/content/photos";
 import { hasLocale, href } from "@/lib/i18n";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
-const FEATURED = [0, 1, 2, 3, 5];
-const GALLERY = [2, 10, 5, 7];
+const FEATURED = [0, 3, 5, 13, 6];
+const GALLERY = [4, 1, 7, 10];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -65,7 +66,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div className="relative lg:col-span-6">
             <ParallaxImage
               src={photos.tableFlowers}
-              alt={dict.gallery.items[3].alt}
+              alt={dict.gallery.items[5].alt}
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="aspect-[4/5] rounded-[1.25rem] sm:aspect-[5/4] lg:aspect-[4/5]"
             />
@@ -74,7 +75,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               className="absolute -bottom-10 -left-4 hidden w-56 overflow-hidden rounded-2xl border-[6px] border-cream shadow-2xl sm:block md:-left-10 md:w-64"
             >
               <div className="relative aspect-square">
-                <Image src={photos.coffee} alt={dict.gallery.items[6].alt} fill sizes="16rem" className="object-cover" />
+                <Image src={photos.coffee} alt={dict.gallery.items[9].alt} fill placeholder="blur" sizes="16rem" className="object-cover" />
               </div>
             </Reveal>
           </div>
@@ -136,8 +137,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      <MenusTeaser locale={lang} />
+
       {/* References */}
-      <section aria-labelledby="refs-title" className="py-24 md:py-32">
+      <section aria-labelledby="refs-title" className="bg-ivory py-24 md:py-32">
         <div className="container-x">
           <SectionHeading id="refs-title" eyebrow={home.referencesEyebrow} title={home.referencesTitle} align="center" />
           <div className="mt-14">
@@ -147,7 +150,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Gallery teaser */}
-      <section aria-labelledby="gallery-title" className="pb-24 md:pb-32">
+      <section aria-labelledby="gallery-title" className="py-24 md:py-32">
         <div className="container-x">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <SectionHeading id="gallery-title" eyebrow={home.galleryEyebrow} title={home.galleryTitle} />

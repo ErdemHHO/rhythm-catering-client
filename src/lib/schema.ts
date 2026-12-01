@@ -1,4 +1,5 @@
 import { getDictionary } from "@/content";
+import { getMenus } from "@/content/menus";
 import { site, siteUrl } from "@/content/site";
 import { href, type Locale, type PageKey } from "./i18n";
 import { absoluteUrl } from "./seo";
@@ -17,15 +18,25 @@ export function organizationSchema(locale: Locale) {
         name: site.name,
         legalName: site.legalName,
         url: absoluteUrl(href(locale, "home")),
-        logo: absoluteUrl("/logo.svg"),
+        logo: absoluteUrl("/brand/logo-bordo.png"),
         image: absoluteUrl(`/${locale}/opengraph-image`),
         description: dict.meta.siteDescription,
         telephone: site.phoneE164,
         email: site.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.address.street,
+          addressLocality: site.address.district,
+          addressRegion: site.address.city,
+          addressCountry: site.address.country,
+        },
+        hasMap: site.address.mapsUrl,
+        hasMenu: absoluteUrl(href(locale, "menus")),
+        parentOrganization: { "@type": "Organization", name: site.legalName, url: site.groupWebsite },
         servesCuisine: ["Catering", "Finger food", "Buffet"],
         areaServed: { "@type": "Country", name: "Türkiye" },
         knowsLanguage: ["tr", "en"],
-        sameAs: Object.values(site.social),
+        sameAs: [...Object.values(site.social), site.groupWebsite],
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -90,6 +101,31 @@ export function servicesSchema(locale: Locale) {
         provider: { "@id": orgId },
         areaServed: { "@type": "Country", name: "Türkiye" },
       },
+    })),
+  };
+}
+
+/** Trade fair menus as schema.org Menu objects. */
+export function menusSchema(locale: Locale) {
+  const pageUrl = absoluteUrl(href(locale, "menus"));
+  return {
+    "@context": "https://schema.org",
+    "@graph": getMenus(locale).map((menu) => ({
+      "@type": "Menu",
+      "@id": `${pageUrl}#${menu.id}`,
+      name: `${menu.name} — Rhythm Catering`,
+      description: menu.tagline,
+      inLanguage: locale,
+      publisher: { "@id": orgId },
+      hasMenuSection: menu.sections.map((section) => ({
+        "@type": "MenuSection",
+        name: section.title,
+        hasMenuItem: section.items.map((item) => ({
+          "@type": "MenuItem",
+          name: item.name,
+          ...(item.note ? { description: item.note } : {}),
+        })),
+      })),
     })),
   };
 }
