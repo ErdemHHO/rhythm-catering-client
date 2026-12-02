@@ -15,6 +15,7 @@ import dessertCups from "@/assets/photos/dessertCups.jpg";
 import dessertStands from "@/assets/photos/dessertStands.jpg";
 import fairFingerFood from "@/assets/photos/fairFingerFood.jpg";
 import festivalSpread from "@/assets/photos/festivalSpread.jpg";
+import holidayBuffet from "@/assets/photos/holidayBuffet.jpg";
 import hero from "@/assets/photos/hero.jpg";
 import hostess from "@/assets/photos/hostess.jpg";
 import logistics from "@/assets/photos/logistics.jpg";
@@ -48,6 +49,7 @@ export const photos = {
   fairFingerFood,
   festivalSpread,
   hero,
+  holidayBuffet,
   hostess,
   logistics,
   saladBowls,

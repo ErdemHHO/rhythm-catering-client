@@ -321,7 +321,7 @@ const en: Dictionary = {
       { photo: "buffet", alt: "Hot dishes and cutlery on a wooden buffet counter" },
       { photo: "fairFingerFood", alt: "A finger food buffet of tartlets and dessert cups at a trade fair" },
       { photo: "cocktails", alt: "A flaming mint cocktail served on a lounge table" },
-      { photo: "tieredDisplay", alt: "Canapés and mini bites arranged on tiered displays" },
+      { photo: "holidayBuffet", alt: "A corporate holiday buffet of wraps, simit sandwiches and pasta salad among festive decorations" },
       { photo: "canapeTiers", alt: "Mini burger canapés and sandwiches on tiered trays" },
       { photo: "breakfast", alt: "A breakfast plate and small bites served with Turkish tea" },
       { photo: "coolLime", alt: "Cold lemonade bottles in a blue bucket of ice" },

@@ -334,7 +334,7 @@ const tr = {
       { photo: "buffet", alt: "Ahşap büfe üzerinde sıcak yemekler ve çatal-bıçak seti" },
       { photo: "fairFingerFood", alt: "Fuar alanında tartlet ve tatlı kuplarıyla kurulmuş finger food büfesi" },
       { photo: "cocktails", alt: "Közlü nane yapraklı alevli kokteyl" },
-      { photo: "tieredDisplay", alt: "Katlı vitrinlerde sıralanmış kanepe ve mini lezzetler" },
+      { photo: "holidayBuffet", alt: "Yılbaşı süslemeleri eşliğinde dürüm, simit sandviç ve makarna salatasıyla kurulmuş kurumsal büfe" },
       { photo: "canapeTiers", alt: "Katlı tepsilerde mini burger kanepeler ve sandviçler" },
       { photo: "breakfast", alt: "Çay eşliğinde sunulan kahvaltılık tabağı ve mini atıştırmalıklar" },
       { photo: "coolLime", alt: "Buz dolu mavi kovada soğuk limonata şişeleri" },
