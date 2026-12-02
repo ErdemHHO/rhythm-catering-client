@@ -29,7 +29,17 @@ const legacyPrefixRedirects = [
   }),
 ];
 
+/**
+ * Canonical origin: an explicit NEXT_PUBLIC_SITE_URL wins; on Vercel the
+ * project's production domain is used so canonicals, hreflang and the sitemap
+ * always point at the host that actually serves the site.
+ */
+const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const resolvedSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelProductionUrl ? `https://${vercelProductionUrl}` : "");
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_SITE_URL: resolvedSiteUrl },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

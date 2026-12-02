@@ -2,7 +2,7 @@
  * Business facts from the client's content form and the Rhythm Group brochure.
  * Values marked TODO are placeholders until the client confirms them.
  */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.rhythmcatering.com.tr").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.rhythmcatering.com.tr").replace(/\/$/, "");
 
 const addressQuery = "Cumhuriyet Mahallesi Yeniyol Sokak No: 39, Sarıyer, İstanbul";
 
