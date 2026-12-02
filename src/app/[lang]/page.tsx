@@ -65,7 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
           <div className="relative lg:col-span-6">
             <ParallaxImage
-              src={photos.tableFlowers}
+              src={photos.tieredDisplay}
               alt={dict.gallery.items[5].alt}
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="aspect-[4/5] rounded-[1.25rem] sm:aspect-[5/4] lg:aspect-[4/5]"

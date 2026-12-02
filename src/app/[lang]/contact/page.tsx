@@ -31,7 +31,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         eyebrow={contact.eyebrow}
         title={contact.title}
         lead={contact.lead}
-        photo="terrace"
+        photo="canapeTiers"
         breadcrumb={{ home: dict.common.home, homeHref: href(lang, "home") }}
       />
 

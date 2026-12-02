@@ -17,7 +17,7 @@ export const menusEn: Menu[] = [
   {
     id: "signature",
     name: "Signature",
-    photo: "plated",
+    photo: "breakfast",
     tagline: "Our most complete trade fair menu: gourmet sandwiches, hot bites, boutique desserts and full coffee service.",
     photoAlt: "Grilled salmon served with a vegetable garnish",
     sections: [

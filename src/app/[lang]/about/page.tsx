@@ -33,7 +33,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         eyebrow={about.eyebrow}
         title={about.title}
         lead={about.lead}
-        photo="interior"
+        photo="dessertCups"
         breadcrumb={{ home: dict.common.home, homeHref: href(lang, "home") }}
       />
 
@@ -42,8 +42,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <ParallaxImage
-              src={photos.chef}
-              alt={lang === "tr" ? "Tabağa son dokunuşları yapan şef" : "A chef adding the finishing touches to a plate"}
+              src={photos.brandedDessert}
+              alt={lang === "tr" ? "Lavanta aranjmanı eşliğinde Rhythm Catering logolu tatlı sunumu" : "Rhythm Catering branded desserts served beside a lavender arrangement"}
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="aspect-[4/5] rounded-[1.25rem]"
             />

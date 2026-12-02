@@ -30,7 +30,7 @@ export default async function QuotePage({ params }: PageProps<"/[lang]/quote">) 
         eyebrow={quote.eyebrow}
         title={quote.title}
         lead={quote.lead}
-        photo="tableSetting"
+        photo="brandedCups"
         breadcrumb={{ home: dict.common.home, homeHref: href(lang, "home") }}
       />
 

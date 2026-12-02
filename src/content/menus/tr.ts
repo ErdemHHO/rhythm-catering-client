@@ -18,7 +18,7 @@ export const menusTr: Menu[] = [
     id: "signature",
     name: "Signature",
     tagline: "En kapsamlı fuar menümüz: gurme sandviçler, sıcak lezzetler, butik tatlılar ve tam kahve servisi.",
-    photo: "plated",
+    photo: "breakfast",
     photoAlt: "Sebze garnitürüyle servis edilen ızgara somon tabağı",
     sections: [
       {

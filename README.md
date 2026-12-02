@@ -43,6 +43,6 @@ Türkçe varsayılan dildir ve öneksiz, Türkçe URL'lerle yayınlanır (`/`, `
 - [ ] Alan adı (`NEXT_PUBLIC_SITE_URL`)
 - [ ] Facebook sayfa adresi (`src/content/site.ts` — dokümanlarda yer almıyor)
 - [ ] Telefon numaralarının teyidi (form: 0541 288 46 21, broşür: 0538 024 73 21; ikisi de yayında)
-- [ ] Büyük görseller (hero, sayfa başlıkları, çoğu hizmet) temsili stok fotoğraf; firmanın profesyonel çekimleri gelirse `src/assets/photos/` içinde aynı adlarla değiştirilebilir
+- [x] Tüm görseller firmanın kendi etkinlik fotoğraflarından seçildi (`src/assets/photos/`, en uzun kenar 2400 px); yeni çekimler aynı anahtar adlarıyla değiştirilebilir
 - [ ] KVKK aydınlatma metni bağlantısı
 - [ ] Logo için vektör (SVG) dosya gelirse `public/brand/logo-mask.png` yerine kullanılması

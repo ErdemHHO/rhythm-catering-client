@@ -29,7 +29,7 @@ export default async function MenusPage({ params }: PageProps<"/[lang]/menus">) 
         eyebrow={menus.eyebrow}
         title={menus.title}
         lead={menus.lead}
-        photo="grill"
+        photo="dessertStands"
         breadcrumb={{ home: dict.common.home, homeHref: href(lang, "home") }}
       />
       <section aria-label={menus.eyebrow} className="container-x py-20 md:py-28">
