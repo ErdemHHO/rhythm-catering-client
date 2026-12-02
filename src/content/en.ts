@@ -3,25 +3,25 @@ import type { Dictionary } from "./tr";
 const en: Dictionary = {
   meta: {
     siteDescription:
-      "Rhythm Catering delivers end-to-end professional catering for trade fairs, congresses, concerts, launches and corporate events — from menu planning to staff and equipment supply.",
+      "Rhythm Catering provides trade fair catering, corporate catering and corporate event food services in Istanbul, including stand hospitality at CNR Expo, Istanbul Expo Center (IFM) and Tüyap.",
     pages: {
       home: {
-        title: "Rhythm Catering | Trade Fair, Congress & Corporate Event Catering",
+        title: "Rhythm Catering | Trade Fair & Corporate Catering in Istanbul",
         description:
-          "Tailored menus, professional service, staffing and equipment for trade fairs, congresses, concerts and corporate events. Meet Rhythm Catering.",
+          "Trade fair catering, corporate catering and office meals in Istanbul. Stand hospitality at CNR Expo, IFM and Tüyap with tailored menus and professional service.",
       },
       about: {
-        title: "About Us | Rhythm Catering",
+        title: "About Us | Rhythm Catering – Trade Fair & Corporate Catering",
         description:
           "The story, vision and mission of Rhythm Catering — a brand that blends gastronomy and event expertise with a modern approach to hospitality.",
       },
       services: {
-        title: "Catering Services | Trade Fairs, Concerts, Cocktails, Barista",
+        title: "Catering Services | Trade Fair, Corporate Meals & Events",
         description:
-          "13 services including trade fair and corporate catering, cocktail and finger food, coffee breaks, bar service, staffing and equipment rental.",
+          "14 services including trade fair catering, corporate event catering and corporate meals, cocktails, coffee breaks, bar service, staffing and equipment rental.",
       },
       menus: {
-        title: "Trade Fair Menus | Signature, Select, Starter, Lunch Box",
+        title: "Trade Fair Menus & Stand Hospitality | Rhythm Catering",
         description:
           "Rhythm Catering trade fair menus: Signature, Select and Starter hospitality menus, a four-day Lunch Box plan and an alcohol-free Refreshment Bar.",
       },
@@ -31,12 +31,12 @@ const en: Dictionary = {
           "Selected shots of Rhythm Catering presentations, buffet set-ups, bar and barista service — from trade fairs to private receptions.",
       },
       quote: {
-        title: "Request a Quote | Catering Tailored to Your Event",
+        title: "Request a Catering Quote | Trade Fair & Corporate Events",
         description:
           "Share your event type, date and guest count, and the Rhythm Catering team will prepare a tailored menu and service proposal.",
       },
       contact: {
-        title: "Contact | Rhythm Catering",
+        title: "Contact | Rhythm Catering Istanbul",
         description:
           "Reach Rhythm Catering 24/7 by phone, email or WhatsApp, or send us a message through the contact form.",
       },
@@ -69,7 +69,7 @@ const en: Dictionary = {
     home: "Home",
   },
   home: {
-    eyebrow: "Trade Fairs · Congresses · Concerts · Corporate Events",
+    eyebrow: "Trade Fair & Corporate Catering in Istanbul",
     title: ["Every event", "has a rhythm", "of its own."],
     lead: "From menu planning to the very last plate on site — end-to-end catering and event operations for trade fairs, congresses, concerts and private receptions.",
     scroll: "Discover",
@@ -86,7 +86,7 @@ const en: Dictionary = {
     introEyebrow: "Rhythm Catering",
     introTitle: "Catering is part of the experience you offer your guests.",
     introText:
-      "We go beyond standard catering, designing personalised services that fit each brand's identity and each event's concept. From food and beverage to staff and equipment supply, we manage the entire process under one roof.",
+      "We go beyond standard catering, designing personalised services that fit each brand's identity and each event's concept. From trade fair hospitality to corporate meals, from food and beverage to staff and equipment supply, we manage the entire process under one roof.",
     pillars: [
       {
         title: "Made for your brand",
@@ -139,6 +139,47 @@ const en: Dictionary = {
     galleryEyebrow: "Gallery",
     galleryTitle: "Moments from the field",
     galleryCta: "View the gallery",
+    venuesEyebrow: "Fair Venues",
+    venuesTitle: "Trade fair catering at Istanbul's expo centres",
+    venuesLead:
+      "Throughout your fair, we look after your stand with tailored hospitality, coffee and drinks service, hostesses and service staff.",
+    venues: [
+      {
+        name: "Istanbul Expo Center (IFM) · CNR Expo",
+        place: "Yeşilköy, Bakırköy",
+        text: "Stand catering, fair hospitality and daily service at national and international fairs held in the IFM halls.",
+      },
+      {
+        name: "Tüyap Fair and Congress Center",
+        place: "Büyükçekmece",
+        text: "Stand hospitality, lunch, lunch boxes and coffee breaks at Tüyap fairs and congresses.",
+      },
+      {
+        name: "Congress, hotel and corporate venues",
+        place: "Across Istanbul",
+        text: "Corporate event catering and corporate meals at congress centres, hotels, factories and offices.",
+      },
+    ],
+    faqEyebrow: "FAQ",
+    faqTitle: "About trade fair and corporate catering",
+    faq: [
+      {
+        q: "What does your trade fair catering include?",
+        a: "Menu planning that fits your stand concept, fair hospitality, coffee and drinks service, hostesses and service staff, equipment set-up and day-to-day operations throughout the fair — all from one team.",
+      },
+      {
+        q: "Do you work at CNR Expo, IFM and Tüyap fairs?",
+        a: "Yes. We provide stand catering at Istanbul's fair venues, including Istanbul Expo Center (IFM / CNR Expo) and the Tüyap Fair and Congress Center.",
+      },
+      {
+        q: "Do you offer corporate meals and corporate event catering?",
+        a: "We provide corporate meals, buffets, coffee breaks and cocktail service for company meetings, congresses, launches, factory openings and office events.",
+      },
+      {
+        q: "How do I request a quote?",
+        a: "Share your event type, date, venue and guest count in the quote form; our team will call you to clarify the details and prepare a tailored proposal.",
+      },
+    ],
     ctaTitle: "Let's set the rhythm of your next event together.",
     ctaText: "Share your date, guest count and expectations, and we'll prepare a proposal made for you.",
   },
@@ -201,7 +242,7 @@ const en: Dictionary = {
   },
   services: {
     eyebrow: "Services",
-    title: "Everything you need, under one roof",
+    title: "From trade fair catering to corporate meals, under one roof",
     lead: "Event-specific menu planning, food and beverage service, professional staff and equipment supply, and end-to-end operations management.",
     indexLabel: "Service list",
     items: [
@@ -209,14 +250,14 @@ const en: Dictionary = {
         id: "trade-fair-catering",
         title: "Trade Fair Catering",
         description:
-          "Stand-specific food, beverages, hospitality and professional service at national and international trade fairs.",
+          "Stand hospitality, food, beverages and professional service at national and international trade fairs, including CNR Expo, Istanbul Expo Center (IFM) and Tüyap.",
         photo: "fairFingerFood",
       },
       {
         id: "corporate-event-catering",
         title: "Corporate Event Catering",
         description:
-          "Catering for company meetings, congresses, seminars, product launches, factory openings and corporate receptions.",
+          "Corporate meals and corporate catering for company meetings, congresses, seminars, product launches, factory openings and receptions.",
         photo: "corporateEvent",
       },
       {
@@ -301,7 +342,7 @@ const en: Dictionary = {
   },
   menus: {
     eyebrow: "Menus",
-    title: "Our trade fair menus",
+    title: "Trade fair menus and stand hospitality",
     lead: "Menus created to welcome your stand visitors, keep your team going all day and bring colour to your stand. Every menu can be tailored to your needs.",
     tabsLabel: "Choose a menu",
     customTitle: "Let's design your menu together",

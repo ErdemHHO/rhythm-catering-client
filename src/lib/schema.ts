@@ -6,6 +6,12 @@ import { absoluteUrl } from "./seo";
 
 const orgId = `${siteUrl}/#organization`;
 
+/** Topics the business is known for, matching services described on the site. */
+const expertise: Record<Locale, string[]> = {
+  tr: ["Fuar catering", "Kurumsal catering", "Kurumsal yemek", "Kurumsal etkinlik catering", "Fuar ikramlıkları", "Stant catering"],
+  en: ["Trade fair catering", "Corporate catering", "Corporate meals", "Corporate event catering", "Trade fair hospitality", "Stand catering"],
+};
+
 /** Site-wide structured data: the catering business and the website. */
 export function organizationSchema(locale: Locale) {
   const dict = getDictionary(locale);
@@ -16,6 +22,7 @@ export function organizationSchema(locale: Locale) {
         "@type": ["Organization", "FoodEstablishment"],
         "@id": orgId,
         name: site.name,
+        alternateName: ["Rhythm Catering İstanbul", "Rhythm Group Catering"],
         legalName: site.legalName,
         url: absoluteUrl(href(locale, "home")),
         logo: absoluteUrl("/brand/logo-bordo.png"),
@@ -34,7 +41,11 @@ export function organizationSchema(locale: Locale) {
         hasMenu: absoluteUrl(href(locale, "menus")),
         parentOrganization: { "@type": "Organization", name: site.legalName, url: site.groupWebsite },
         servesCuisine: ["Catering", "Finger food", "Buffet"],
-        areaServed: { "@type": "Country", name: "Türkiye" },
+        areaServed: [
+          { "@type": "City", name: "İstanbul" },
+          { "@type": "Country", name: "Türkiye" },
+        ],
+        knowsAbout: expertise[locale],
         knowsLanguage: ["tr", "en"],
         sameAs: [...Object.values(site.social), site.groupWebsite],
         openingHoursSpecification: {
@@ -57,6 +68,7 @@ export function organizationSchema(locale: Locale) {
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: site.name,
+        alternateName: "Rhythm Catering İstanbul",
         inLanguage: locale,
         publisher: { "@id": orgId },
       },

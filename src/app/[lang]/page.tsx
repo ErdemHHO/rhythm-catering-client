@@ -6,6 +6,8 @@ import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { MenusTeaser } from "@/components/home/MenusTeaser";
 import { ParallaxImage } from "@/components/home/ParallaxImage";
+import { Faq } from "@/components/home/Faq";
+import { Venues } from "@/components/home/Venues";
 import { Pillars } from "@/components/home/Pillars";
 import { Process } from "@/components/home/Process";
 import { References } from "@/components/home/References";
@@ -121,6 +123,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {/* Fair venues */}
+      <section aria-labelledby="venues-title" className="py-24 md:py-32">
+        <div className="container-x">
+          <SectionHeading id="venues-title" eyebrow={home.venuesEyebrow} title={home.venuesTitle}>
+            <p>{home.venuesLead}</p>
+          </SectionHeading>
+          <Venues venues={home.venues} />
+        </div>
+      </section>
+
       {/* Process */}
       <section aria-labelledby="process-title" className="on-dark grain bg-wine py-24 text-ivory md:py-32">
         <div className="container-x">
@@ -172,6 +184,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               );
             })}
           </Stagger>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section aria-labelledby="faq-title" className="bg-ivory py-24 md:py-32">
+        <div className="container-x max-w-5xl">
+          <SectionHeading id="faq-title" eyebrow={home.faqEyebrow} title={home.faqTitle} />
+          <Faq items={home.faq} />
         </div>
       </section>
 

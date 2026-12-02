@@ -10,25 +10,25 @@ export type ServiceItem = {
 const tr = {
   meta: {
     siteDescription:
-      "Rhythm Catering; fuar, kongre, konser, lansman ve kurumsal etkinlikler için menü planlamasından personel ve ekipman tedariğine uçtan uca profesyonel catering hizmeti sunar.",
+      "Rhythm Catering; İstanbul'da fuar catering, kurumsal catering, kurumsal yemek ve kurumsal etkinlik hizmetleri sunar. CNR Expo, İstanbul Fuar Merkezi (İFM) ve Tüyap fuarlarında stantlara özel fuar ikramlıkları.",
     pages: {
       home: {
-        title: "Rhythm Catering | Fuar, Kongre ve Kurumsal Etkinlik Catering",
+        title: "Rhythm Catering | İstanbul Fuar Catering ve Kurumsal Catering",
         description:
-          "Fuar, kongre, konser ve kurumsal etkinlikler için kişiselleştirilmiş menüler, profesyonel servis, personel ve ekipman tedariği. Rhythm Catering ile tanışın.",
+          "İstanbul'da fuar catering, kurumsal catering ve kurumsal yemek. CNR Expo, İFM ve Tüyap fuarlarında stantlara özel fuar ikramlıkları ve profesyonel servis.",
       },
       about: {
-        title: "Hakkımızda | Rhythm Catering",
+        title: "Hakkımızda | Rhythm Catering – Fuar ve Kurumsal Catering",
         description:
           "Gastronomi ve organizasyon deneyimini modern hizmet anlayışıyla birleştiren Rhythm Catering'in hikâyesi, vizyonu ve misyonu.",
       },
       services: {
-        title: "Catering Hizmetleri | Fuar, Konser, Kokteyl, Barista",
+        title: "Catering Hizmetleri | Fuar Catering, Kurumsal Yemek ve Etkinlik",
         description:
-          "Fuar ve kurumsal etkinlik catering'i, kokteyl ve finger food, coffee break, bar hizmetleri, personel tedariği ve ekipman kiralama dahil 13 hizmet.",
+          "Fuar catering, kurumsal etkinlik catering'i ve kurumsal yemek; fuar ikramlıkları, kokteyl, coffee break, bar, personel tedariği ve ekipman kiralama dahil 14 hizmet.",
       },
       menus: {
-        title: "Fuar Menüleri | Signature, Select, Starter, Lunch Box",
+        title: "Fuar Menüleri ve Fuar İkramlıkları | Rhythm Catering",
         description:
           "Rhythm Catering fuar menüleri: Signature, Select ve Starter ikram menüleri, 4 günlük Lunch Box planı ve alkolsüz kokteyllerden oluşan Refreshment Bar.",
       },
@@ -38,12 +38,12 @@ const tr = {
           "Fuarlardan özel davetlere Rhythm Catering sunumları, büfe düzenleri, bar ve barista hizmetlerinden seçilmiş kareler.",
       },
       quote: {
-        title: "Teklif Al | Etkinliğinize Özel Catering Teklifi",
+        title: "Catering Teklifi Al | Fuar ve Kurumsal Etkinlik Catering",
         description:
           "Etkinlik türünü, tarihini ve misafir sayısını paylaşın; Rhythm Catering ekibi size özel menü ve hizmet teklifini hızla hazırlasın.",
       },
       contact: {
-        title: "İletişim | Rhythm Catering",
+        title: "İletişim | Rhythm Catering İstanbul",
         description:
           "Rhythm Catering'e telefon, e-posta veya WhatsApp üzerinden 7/24 ulaşın. Sorularınız için iletişim formunu doldurun.",
       },
@@ -76,7 +76,7 @@ const tr = {
     home: "Ana Sayfa",
   },
   home: {
-    eyebrow: "Fuar · Kongre · Konser · Kurumsal Etkinlik",
+    eyebrow: "İstanbul Fuar Catering ve Kurumsal Catering",
     title: ["Her etkinliğin", "kendine ait bir", "ritmi var."],
     lead: "Menü planlamasından sahadaki son servise kadar; fuarlar, kongreler, konserler ve özel davetler için uçtan uca catering ve organizasyon.",
     scroll: "Keşfedin",
@@ -93,7 +93,7 @@ const tr = {
     introEyebrow: "Rhythm Catering",
     introTitle: "Catering, misafirlerinize sunduğunuz deneyimin bir parçasıdır.",
     introText:
-      "Standart catering anlayışının ötesinde; her markanın kurumsal kimliğine ve etkinliğin konseptine uygun, kişiselleştirilmiş hizmetler tasarlıyoruz. Yiyecek ve içecekten personel ve ekipman tedariğine kadar tüm süreci tek çatı altında yönetiyoruz.",
+      "Standart catering anlayışının ötesinde; her markanın kurumsal kimliğine ve etkinliğin konseptine uygun, kişiselleştirilmiş hizmetler tasarlıyoruz. Fuar ikramlıklarından kurumsal yemeğe, yiyecek ve içecekten personel ve ekipman tedariğine kadar tüm süreci tek çatı altında yönetiyoruz.",
     pillars: [
       {
         title: "Markanıza özel",
@@ -146,6 +146,47 @@ const tr = {
     galleryEyebrow: "Galeri",
     galleryTitle: "Sahadan kareler",
     galleryCta: "Galeriyi görüntüleyin",
+    venuesEyebrow: "Fuar Alanları",
+    venuesTitle: "İstanbul'un fuar alanlarında fuar catering",
+    venuesLead:
+      "Fuar takviminiz boyunca stantınıza özel fuar ikramlıkları, kahve ve içecek servisi, hostes ve servis ekibiyle yanınızdayız.",
+    venues: [
+      {
+        name: "İstanbul Fuar Merkezi (İFM) · CNR Expo",
+        place: "Yeşilköy, Bakırköy",
+        text: "İFM salonlarında düzenlenen ulusal ve uluslararası fuarlarda stant catering'i, fuar ikramlıkları ve günlük servis.",
+      },
+      {
+        name: "Tüyap Fuar ve Kongre Merkezi",
+        place: "Büyükçekmece",
+        text: "Tüyap fuarları ve kongrelerinde stant ikramları, öğle yemeği, lunch box ve coffee break servisi.",
+      },
+      {
+        name: "Kongre, otel ve kurumsal mekânlar",
+        place: "İstanbul geneli",
+        text: "Kongre merkezleri, oteller, fabrika ve ofislerde kurumsal etkinlik catering'i ve kurumsal yemek hizmeti.",
+      },
+    ],
+    faqEyebrow: "Sık Sorulanlar",
+    faqTitle: "Fuar ve kurumsal catering hakkında",
+    faq: [
+      {
+        q: "Fuar catering hizmetiniz neleri kapsıyor?",
+        a: "Stant konseptine uygun menü planlaması, fuar ikramlıkları, kahve ve içecek servisi, hostes ve servis personeli, ekipman kurulumu ve fuar boyunca günlük operasyonu tek ekipten yönetiyoruz.",
+      },
+      {
+        q: "CNR Expo, İFM ve Tüyap fuarlarında hizmet veriyor musunuz?",
+        a: "Evet. İstanbul Fuar Merkezi (İFM / CNR Expo) ve Tüyap Fuar ve Kongre Merkezi başta olmak üzere İstanbul'daki fuar alanlarında stantlara özel catering hizmeti veriyoruz.",
+      },
+      {
+        q: "Kurumsal yemek ve kurumsal etkinlik catering'i sunuyor musunuz?",
+        a: "Şirket toplantıları, kongreler, lansmanlar, fabrika açılışları ve ofis etkinlikleri için kurumsal yemek, açık büfe, coffee break ve kokteyl hizmetleri sunuyoruz.",
+      },
+      {
+        q: "Nasıl teklif alabilirim?",
+        a: "Teklif formunda etkinlik türünü, tarihini, yerini ve misafir sayısını paylaşmanız yeterli; ekibimiz sizi arayarak detayları netleştirir ve size özel teklifi hazırlar.",
+      },
+    ],
     ctaTitle: "Bir sonraki etkinliğinizin ritmini birlikte belirleyelim.",
     ctaText:
       "Etkinlik tarihinizi, misafir sayınızı ve beklentilerinizi paylaşın; size özel teklifimizi hazırlayalım.",
@@ -209,7 +250,7 @@ const tr = {
   },
   services: {
     eyebrow: "Hizmetler",
-    title: "İhtiyacınız olan her şey, tek çatı altında",
+    title: "Fuar catering’den kurumsal yemeğe, tek çatı altında",
     lead: "Etkinliğe özel menü planlaması, yiyecek ve içecek servisi, profesyonel personel ve ekipman tedariği ile uçtan uca operasyon yönetimi.",
     indexLabel: "Hizmet listesi",
     items: [
@@ -217,14 +258,14 @@ const tr = {
         id: "fuar-catering",
         title: "Fuar Catering Hizmetleri",
         description:
-          "Ulusal ve uluslararası fuarlarda stantlara özel yiyecek, içecek, ikram ve profesyonel servis hizmetleri.",
+          "CNR Expo, İstanbul Fuar Merkezi (İFM) ve Tüyap başta olmak üzere ulusal ve uluslararası fuarlarda stantlara özel fuar ikramlıkları, yiyecek, içecek ve profesyonel servis.",
         photo: "fairFingerFood",
       },
       {
         id: "kurumsal-etkinlik",
         title: "Kurumsal Etkinlik Catering",
         description:
-          "Şirket toplantıları, kongreler, seminerler, ürün lansmanları, fabrika açılışları ve kurumsal davetlere özel catering çözümleri.",
+          "Şirket toplantıları, kongreler, seminerler, ürün lansmanları, fabrika açılışları ve kurumsal davetler için kurumsal yemek ve kurumsal catering çözümleri.",
         photo: "corporateEvent",
       },
       {
@@ -314,7 +355,7 @@ const tr = {
   },
   menus: {
     eyebrow: "Menüler",
-    title: "Fuar menülerimiz",
+    title: "Fuar menüleri ve fuar ikramlıkları",
     lead: "Stant ziyaretçilerinizi ağırlamak, ekibinizi gün boyu beslemek ve standınıza renk katmak için hazırladığımız menüler. Tüm menüler ihtiyacınıza göre özelleştirilebilir.",
     tabsLabel: "Menü seçimi",
     customTitle: "Menünüzü birlikte kurgulayalım",

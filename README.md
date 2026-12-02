@@ -40,7 +40,7 @@ Türkçe varsayılan dildir ve öneksiz, Türkçe URL'lerle yayınlanır (`/`, `
 
 ## Yayın öncesi yapılacaklar
 
-- [ ] Alan adı (`NEXT_PUBLIC_SITE_URL`)
+- [ ] Gerçek alan adı bağlanınca Vercel'de `NEXT_PUBLIC_SITE_URL` ayarlanmalı (ayarlanmazsa canonical/sitemap Vercel üretim alan adını kullanır); ardından Google Search Console'da alan adı doğrulanıp `/sitemap.xml` gönderilmeli ve Google İşletme Profili açılmalı
 - [ ] Facebook sayfa adresi (`src/content/site.ts` — dokümanlarda yer almıyor)
 - [ ] Telefon numaralarının teyidi (form: 0541 288 46 21, broşür: 0538 024 73 21; ikisi de yayında)
 - [x] Tüm görseller firmanın kendi etkinlik fotoğraflarından seçildi (`src/assets/photos/`, en uzun kenar 2400 px); yeni çekimler aynı anahtar adlarıyla değiştirilebilir

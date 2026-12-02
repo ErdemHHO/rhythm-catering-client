@@ -54,16 +54,18 @@ export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel }: 
       </m.div>
 
       <m.div style={{ y: contentY, opacity: fade }} className="container-x flex flex-1 flex-col justify-end pt-32 pb-14 md:pb-20">
-        <m.p
+        {/* The keyword-bearing eyebrow is the page's H1; the tagline below is display copy. */}
+        <m.h1
+          id="hero-title"
           className="eyebrow text-blush"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.2 }}
         >
           {eyebrow}
-        </m.p>
+        </m.h1>
 
-        <h1 id="hero-title" className="display mt-6 text-[3.1rem] leading-[0.95] sm:text-7xl lg:text-[7.4rem]">
+        <p className="display mt-6 text-[3.1rem] leading-[0.95] sm:text-7xl lg:text-[7.4rem]">
           {title.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
               <m.span
@@ -76,7 +78,7 @@ export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel }: 
               </m.span>
             </span>
           ))}
-        </h1>
+        </p>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
           <m.p
