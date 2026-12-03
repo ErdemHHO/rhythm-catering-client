@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { getDictionary } from "@/content";
 import { hasLocale } from "@/lib/i18n";
+import { buildInquiryEmail } from "@/lib/inquiry/email";
+import { sendInquiryEmail, smtpConfig } from "@/lib/inquiry/mailer";
+import { checkRateLimit, clientIp } from "@/lib/inquiry/rateLimit";
 import { contactSchema, fieldErrors, quoteSchema } from "@/lib/validation";
 
 /**
- * Receives contact and quote requests.
- * Delivery: when RESEND_API_KEY and INQUIRY_TO_EMAIL are set, the request is
- * emailed through Resend; otherwise it is logged on the server (development).
+ * Receives contact and quote requests and emails them to the office through
+ * the company's own SMTP mailbox (see `.env.example`). Without SMTP settings
+ * the request is only logged on the server (development).
  */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -32,6 +35,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, errors: fieldErrors(parsed.error) }, { status: 422 });
   }
 
+  const limit = checkRateLimit(clientIp(request.headers));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
+  }
+
   const data = parsed.data as Record<string, unknown>;
   if (kind === "quote") {
     data.eventType = dict.form.eventTypes[Number(data.eventType)];
@@ -40,37 +51,22 @@ export async function POST(request: Request) {
       .join(", ");
   }
 
-  const subject =
-    kind === "quote"
-      ? `Teklif talebi — ${data.name}${data.company ? ` (${data.company})` : ""}`
-      : `İletişim formu — ${data.subject}`;
-  const text = Object.entries(data)
-    .filter(([key]) => key !== "consent")
-    .map(([key, value]) => `${key}: ${value === "" ? "-" : String(value)}`)
-    .join("\n");
+  const email = buildInquiryEmail(kind, { ...data, locale });
+  const smtp = smtpConfig();
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.INQUIRY_TO_EMAIL;
-
-  if (!apiKey || !to) {
-    console.info(`[inquiry:${kind}] ${subject}\n${text}`);
+  if (!smtp) {
+    console.info(`[inquiry:${kind}] SMTP not configured, not delivered\n${email.text}`);
+    // In development the log is enough; in production an undelivered request must not look successful.
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
+    }
     return NextResponse.json({ ok: true, delivered: false });
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.INQUIRY_FROM_EMAIL ?? "Rhythm Catering <onboarding@resend.dev>",
-      to: [to],
-      reply_to: String(data.email),
-      subject,
-      text,
-    }),
-  });
-
-  if (!res.ok) {
-    console.error("[inquiry] delivery failed", res.status, await res.text());
+  try {
+    await sendInquiryEmail(smtp, email, String(data.email));
+  } catch (error) {
+    console.error("[inquiry] SMTP delivery failed", error instanceof Error ? error.message : error);
     return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
   }
 

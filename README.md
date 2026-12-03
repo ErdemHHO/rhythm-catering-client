@@ -30,7 +30,7 @@ Türkçe varsayılan dildir ve öneksiz, Türkçe URL'lerle yayınlanır (`/`, `
 `.env.example` dosyasını `.env.local` olarak kopyalayın:
 
 - `NEXT_PUBLIC_SITE_URL` — canonical, sitemap ve OG adresleri için gerçek alan adı.
-- `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL` — form e-postaları (Resend). Tanımlı değilse gönderimler yalnızca sunucu loguna yazılır.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` — form e-postaları firmanın kendi posta kutusundan (SMTP) gönderilir. Alıcı `INQUIRY_TO_EMAIL` (varsayılan info@rhythmgroup.com.tr), gönderen `INQUIRY_FROM_EMAIL` (varsayılan `SMTP_USER`). SMTP tanımlı değilse gönderimler yalnızca sunucu loguna yazılır.
 
 ## İçerik kaynakları
 
