@@ -11,10 +11,38 @@ import { contactSchema, fieldErrors, quoteSchema } from "@/lib/validation";
  * the company's own SMTP mailbox (see `.env.example`). Without SMTP settings
  * the request is only logged on the server (development).
  */
+const MAX_BODY_BYTES = 16 * 1024;
+
+/** Requests from another site's page (CSRF-style form spam) are rejected. */
+function isCrossOrigin(headers: Headers): boolean {
+  const origin = headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host !== (headers.get("x-forwarded-host") ?? headers.get("host"));
+  } catch {
+    return true;
+  }
+}
+
 export async function POST(request: Request) {
+  if (isCrossOrigin(request.headers)) {
+    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+  }
+  if (!request.headers.get("content-type")?.includes("application/json")) {
+    return NextResponse.json({ ok: false, error: "unsupported_media_type" }, { status: 415 });
+  }
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) {
+    return NextResponse.json({ ok: false, error: "payload_too_large" }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ ok: false, error: "payload_too_large" }, { status: 413 });
+    }
+    body = JSON.parse(raw);
+    if (typeof body !== "object" || body === null || Array.isArray(body)) throw new Error("not an object");
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
