@@ -31,7 +31,7 @@ type Props = {
 
 export function QuoteForm({ form, services, locale }: Props) {
   const schema = useMemo(() => quoteSchema(form.errors, form.eventTypes.length), [form.errors, form.eventTypes.length]);
-  const { values, errors, status, hasErrors, formRef, setField, blur, submit, reset } = useInquiryForm({ kind: "quote", locale, schema, initial });
+  const { values, errors, status, failure, hasErrors, formRef, setField, blur, submit, reset } = useInquiryForm({ kind: "quote", locale, schema, initial });
   const req = form.required;
 
   const toggleService = (value: string) =>
@@ -117,7 +117,7 @@ export function QuoteForm({ form, services, locale }: Props) {
               error={errors.consent}
             />
             <FormAlert form={form} show={hasErrors && status === "idle"} kind="invalid" />
-            <FormAlert form={form} show={status === "error"} kind="failed" />
+            <FormAlert form={form} show={status === "error"} kind={failure} />
             <SubmitButton label={form.submitQuote} sending={form.sending} busy={status === "submitting"} />
           </div>
         </form>

@@ -453,7 +453,9 @@ const tr = {
     successText: "Teşekkür ederiz. Ekibimiz en kısa sürede sizinle iletişime geçecek.",
     sendAnother: "Yeni bir talep gönder",
     errorTitle: "Gönderim tamamlanamadı",
-    errorText: "Lütfen biraz sonra tekrar deneyin ya da bize telefonla ulaşın.",
+    errorText: "E-posta gönderilirken bir sorun oluştu. Lütfen biraz sonra tekrar deneyin ya da bize telefonla ulaşın:",
+    rateLimitTitle: "Çok fazla talep gönderildi",
+    rateLimitText: "Bir dakika içinde en fazla 3 talep gönderebilirsiniz. Lütfen biraz bekleyip tekrar deneyin.",
     fixErrors: "Lütfen işaretli alanları kontrol edin.",
     errors: {
       name: "Lütfen adınızı ve soyadınızı yazın.",

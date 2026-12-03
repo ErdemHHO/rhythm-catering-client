@@ -6,6 +6,8 @@ import type { Locale } from "@/lib/i18n";
 import { fieldErrors } from "@/lib/validation";
 
 export type Status = "idle" | "submitting" | "success" | "error";
+/** Why the last submission failed: too many requests, or delivery/network failure. */
+export type Failure = "rateLimited" | "failed";
 type Values = Record<string, string | boolean | string[]>;
 
 /**
@@ -23,6 +25,7 @@ export function useInquiryForm<V extends Values>(opts: {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [failure, setFailure] = useState<Failure>("failed");
   const formRef = useRef<HTMLFormElement>(null);
 
   const validate = useCallback(
@@ -82,9 +85,14 @@ export function useInquiryForm<V extends Values>(opts: {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ kind, locale, website: honeypot ?? "", ...values }),
         });
-        if (!res.ok) throw new Error(String(res.status));
+        if (!res.ok) {
+          setFailure(res.status === 429 ? "rateLimited" : "failed");
+          setStatus("error");
+          return;
+        }
         setStatus("success");
       } catch {
+        setFailure("failed");
         setStatus("error");
       }
     },
@@ -100,5 +108,5 @@ export function useInquiryForm<V extends Values>(opts: {
 
   const hasErrors = Object.values(errors).some(Boolean);
 
-  return { values, errors, status, hasErrors, formRef, setField, blur, submit, reset, setStatus };
+  return { values, errors, status, failure, hasErrors, formRef, setField, blur, submit, reset, setStatus };
 }

@@ -13,7 +13,7 @@ const initial = { name: "", email: "", phone: "", subject: "", message: "", cons
 
 export function ContactForm({ form, locale }: { form: Dictionary["form"]; locale: Locale }) {
   const schema = useMemo(() => contactSchema(form.errors), [form.errors]);
-  const { values, errors, status, hasErrors, formRef, setField, blur, submit, reset } = useInquiryForm({ kind: "contact", locale, schema, initial });
+  const { values, errors, status, failure, hasErrors, formRef, setField, blur, submit, reset } = useInquiryForm({ kind: "contact", locale, schema, initial });
   const req = form.required;
 
   return (
@@ -90,7 +90,7 @@ export function ContactForm({ form, locale }: { form: Dictionary["form"]; locale
             error={errors.consent}
           />
           <FormAlert form={form} show={hasErrors && status === "idle"} kind="invalid" />
-          <FormAlert form={form} show={status === "error"} kind="failed" />
+          <FormAlert form={form} show={status === "error"} kind={failure} />
           <SubmitButton label={form.submit} sending={form.sending} busy={status === "submitting"} />
         </form>
       )}

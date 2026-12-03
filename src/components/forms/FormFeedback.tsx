@@ -45,7 +45,7 @@ export function SuccessPanel({ form, onReset }: { form: FormDict; onReset: () =>
 }
 
 /** Error summary (validation) or delivery failure banner, announced to screen readers. */
-export function FormAlert({ form, show, kind }: { form: FormDict; show: boolean; kind: "invalid" | "failed" }) {
+export function FormAlert({ form, show, kind }: { form: FormDict; show: boolean; kind: "invalid" | "failed" | "rateLimited" }) {
   return (
     <AnimatePresence initial={false}>
       {show && (
@@ -60,6 +60,11 @@ export function FormAlert({ form, show, kind }: { form: FormDict; show: boolean;
           <AlertCircle size={18} className="mt-0.5 shrink-0" />
           {kind === "invalid" ? (
             <p>{form.fixErrors}</p>
+          ) : kind === "rateLimited" ? (
+            <p>
+              <strong className="block font-semibold">{form.rateLimitTitle}</strong>
+              {form.rateLimitText}
+            </p>
           ) : (
             <p>
               <strong className="block font-semibold">{form.errorTitle}</strong>

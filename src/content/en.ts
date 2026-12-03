@@ -440,7 +440,9 @@ const en: Dictionary = {
     successText: "Thank you. Our team will be in touch with you shortly.",
     sendAnother: "Send another request",
     errorTitle: "We couldn't send your request",
-    errorText: "Please try again shortly or reach us by phone.",
+    errorText: "Something went wrong while sending your email. Please try again shortly or call us:",
+    rateLimitTitle: "Too many requests",
+    rateLimitText: "You can send up to 3 requests per minute. Please wait a moment and try again.",
     fixErrors: "Please check the highlighted fields.",
     errors: {
       name: "Please enter your full name.",
