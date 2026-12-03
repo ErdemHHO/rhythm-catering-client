@@ -70,7 +70,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                   />
                 </div>
                 <div>
-                  <span className="font-serif text-6xl text-bordo/25 italic">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" className="font-serif text-6xl text-bordo/25 italic">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="display mt-4 text-4xl md:text-5xl">{s.title}</h2>
                   <p className="mt-5 text-lg leading-relaxed text-stone">{s.description}</p>
                   <Link

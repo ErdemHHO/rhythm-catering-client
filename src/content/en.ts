@@ -8,7 +8,7 @@ const en: Dictionary = {
       home: {
         title: "Rhythm Catering | Trade Fair & Corporate Catering in Istanbul",
         description:
-          "Trade fair catering, corporate catering and office meals in Istanbul. Stand hospitality at CNR Expo, IFM and Tüyap with tailored menus and professional service.",
+          "Trade fair catering, corporate catering and office meals in Istanbul. Stand hospitality at CNR Expo, IFM and Tüyap with tailored menus and expert service.",
       },
       about: {
         title: "About Us | Rhythm Catering – Trade Fair & Corporate Catering",
@@ -18,7 +18,7 @@ const en: Dictionary = {
       services: {
         title: "Catering Services | Trade Fair, Corporate Meals & Events",
         description:
-          "14 services including trade fair catering, corporate event catering and corporate meals, cocktails, coffee breaks, bar service, staffing and equipment rental.",
+          "14 services: trade fair catering, corporate event catering, corporate meals, cocktails, coffee breaks, bar service, staffing and equipment rental.",
       },
       menus: {
         title: "Trade Fair Menus & Stand Hospitality | Rhythm Catering",
@@ -72,6 +72,7 @@ const en: Dictionary = {
     eyebrow: "Trade Fair & Corporate Catering in Istanbul",
     title: ["Every event", "has a rhythm", "of its own."],
     lead: "From menu planning to the very last plate on site — end-to-end catering and event operations for trade fairs, congresses, concerts and private receptions.",
+    heroAlt: "Salmon plate served at a corporate dinner table set with wine glasses",
     scroll: "Discover",
     marquee: [
       "Trade Fairs",

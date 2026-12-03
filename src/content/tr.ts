@@ -15,7 +15,7 @@ const tr = {
       home: {
         title: "Rhythm Catering | İstanbul Fuar Catering ve Kurumsal Catering",
         description:
-          "İstanbul'da fuar catering, kurumsal catering ve kurumsal yemek. CNR Expo, İFM ve Tüyap fuarlarında stantlara özel fuar ikramlıkları ve profesyonel servis.",
+          "İstanbul'da fuar catering, kurumsal catering ve kurumsal yemek. CNR Expo, İFM ve Tüyap'ta stantlara özel fuar ikramlıkları ve profesyonel servis.",
       },
       about: {
         title: "Hakkımızda | Rhythm Catering – Fuar ve Kurumsal Catering",
@@ -25,7 +25,7 @@ const tr = {
       services: {
         title: "Catering Hizmetleri | Fuar Catering, Kurumsal Yemek ve Etkinlik",
         description:
-          "Fuar catering, kurumsal etkinlik catering'i ve kurumsal yemek; fuar ikramlıkları, kokteyl, coffee break, bar, personel tedariği ve ekipman kiralama dahil 14 hizmet.",
+          "Fuar catering, kurumsal etkinlik ve kurumsal yemek; fuar ikramlıkları, kokteyl, coffee break, bar, personel ve ekipman kiralama dahil 14 hizmet.",
       },
       menus: {
         title: "Fuar Menüleri ve Fuar İkramlıkları | Rhythm Catering",
@@ -79,6 +79,7 @@ const tr = {
     eyebrow: "İstanbul Fuar Catering ve Kurumsal Catering",
     title: ["Her etkinliğin", "kendine ait bir", "ritmi var."],
     lead: "Menü planlamasından sahadaki son servise kadar; fuarlar, kongreler, konserler ve özel davetler için uçtan uca catering ve organizasyon.",
+    heroAlt: "Kurumsal davette servis edilen somon tabağı ve şarap kadehleriyle kurulmuş masa",
     scroll: "Keşfedin",
     marquee: [
       "Fuarlar",

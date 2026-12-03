@@ -14,10 +14,11 @@ type Props = {
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
   scrollLabel: string;
+  heroAlt: string;
 };
 
 /** Full-bleed hero with a slow settle-in zoom and scroll parallax. */
-export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel }: Props) {
+export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel, heroAlt }: Props) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
@@ -39,7 +40,7 @@ export function Hero({ eyebrow, title, lead, primary, secondary, scrollLabel }: 
         >
           <Image
             src={photos.hero}
-            alt=""
+            alt={heroAlt}
             fill
             priority
             fetchPriority="high"

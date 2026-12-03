@@ -39,7 +39,7 @@ export function MenusTeaser({ locale }: { locale: Locale }) {
                 <span className="relative hidden h-20 w-16 overflow-hidden rounded-xl sm:block">
                   <Image
                     src={photos[menu.photo]}
-                    alt=""
+                    alt={menu.photoAlt}
                     fill
                     sizes="4rem"
                     className="object-cover transition-transform duration-700 ease-luxe group-hover:scale-110"

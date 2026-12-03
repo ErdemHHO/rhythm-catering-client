@@ -49,9 +49,24 @@ export function localeFromPath(pathname: string): Locale {
 
 /** Resolve the page key from a public pathname such as `/hakkimizda` or `/en/about`. */
 export function pageKeyFromPath(pathname: string): PageKey {
+  const { locale, section } = splitPath(pathname);
+  return pageKeys.find((key) => slugs[locale][key] === section) ?? "home";
+}
+
+/**
+ * Split a pathname into locale and page segment. Turkish pages are served
+ * through rewrites, so the client may also see the internal form
+ * (`/tr/services`); it is normalised to the public slug here.
+ */
+function splitPath(pathname: string): { locale: Locale; section: string } {
+  const [, first = "", second = ""] = pathname.split("/");
+  if (first === defaultLocale) {
+    const key = pageKeys.find((k) => k === second);
+    return { locale: defaultLocale, section: key ? slugs[defaultLocale][key] : second };
+  }
   const locale = localeFromPath(pathname);
-  const rest = pathname.slice(prefix(locale).length).split("/")[1] ?? "";
-  return pageKeys.find((key) => slugs[locale][key] === rest) ?? "home";
+  const [, section = ""] = pathname.slice(prefix(locale).length).split("/");
+  return { locale, section };
 }
 
 /** Turkish public slug for every internal route segment (used by next.config). */

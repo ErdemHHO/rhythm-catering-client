@@ -12,12 +12,14 @@ type Props = {
   title: string;
   description: string;
   photo: PhotoKey;
+  /** Descriptive alt text; defaults to the service title. */
+  alt?: string;
   href: string;
   large?: boolean;
   className?: string;
 };
 
-export function ServiceCard({ index, title, description, photo, href, large, className = "" }: Props) {
+export function ServiceCard({ index, title, description, photo, alt, href, large, className = "" }: Props) {
   return (
     <m.article
       className={`on-dark group relative isolate overflow-hidden rounded-[1.25rem] bg-wine text-ivory focus-within:ring-2 focus-within:ring-bordo focus-within:ring-offset-4 focus-within:ring-offset-cream ${className}`}
@@ -32,7 +34,7 @@ export function ServiceCard({ index, title, description, photo, href, large, cla
       >
         <Image
           src={photos[photo]}
-          alt=""
+          alt={alt ?? title}
           fill
           sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
           className="object-cover"
